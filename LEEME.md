@@ -1,4 +1,4 @@
-# La Piñata Científica · Posada Científica y Cultural (SECTEI · IEMS)
+# La Piñata Científica · Posada Científica y Cultural (SECTEI / Utopías)
 
 Juego de realidad virtual para Meta Quest 3 / 3S. Funciona desde el navegador del visor y no hay que instalar nada.
 

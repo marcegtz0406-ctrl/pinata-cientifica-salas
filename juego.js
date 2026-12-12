@@ -5549,7 +5549,7 @@ void main() {
         tamTitulo: 70,
         tam: 44,
         borde: COLOR_J[empatados[0]],
-        pie: "\xA1Gracias por jugar! Posada Cient\xEDfica y Cultural \xB7 SECTEI \xB7 IEMS",
+        pie: "\xA1Gracias por jugar! Posada Cient\xEDfica y Cultural \xB7 SECTEI / Utop\xEDas",
       }),
         bc(new P(0, Ui + 0.6, -1.6), gano ? 320 : 160, 1.8));
     }
@@ -6081,7 +6081,7 @@ void main() {
 Dulces y frutas atrapados: ${be.atrapadas}${RT ? `
 Reto matem\xE1tico: ${RT.correctas} de ${RETO_N} correctas (+${RT.ganados})` : ""}
 TOTAL: ${be.puntos} puntos`,
-        { tamTitulo: 62, tam: 46, borde: "#36e06b", pie: "\xA1Gracias por jugar! Posada Cient\xEDfica y Cultural \xB7 SECTEI \xB7 IEMS" },
+        { tamTitulo: 62, tam: 46, borde: "#36e06b", pie: "\xA1Gracias por jugar! Posada Cient\xEDfica y Cultural \xB7 SECTEI / Utop\xEDas" },
       ),
         pi.final(),
         bc(new P(0, Ui + 0.6, -1.6), 200, 1.6));
