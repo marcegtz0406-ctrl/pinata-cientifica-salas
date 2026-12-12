@@ -5629,7 +5629,7 @@ void main() {
       { id: "13+", txt: "13 o m\xE1s", color: "#ffb000" },
     ],
     EDAD = null,
-    OBJ_Z = -0.55,
+    OBJ_Z = -0.95, // a la distancia de la punta del palo
     RT = null,
     entero = (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
     elige = (arr) => arr[Math.floor(Math.random() * arr.length)],
@@ -5803,8 +5803,8 @@ void main() {
       esp = 0.19,
       ancho = grupos.reduce((a, b) => a + b, 0) + (grupos.length - 1) * 1.2,
       x = (-(ancho - 1) * esp) / 2,
-      y = Ui + 0.02,
-      z = -1.45;
+      y = Ui + 0.1,
+      z = -1.7;
     grupos.forEach((n, gi) => {
       let tipo = tipos[gi % tipos.length];
       for (let k = 0; k < n; k++) {
@@ -5845,8 +5845,8 @@ void main() {
     for (let gl of globos) gl.g.visible = ver;
     if (!ver) return;
     let cab = ft.worldToLocal((ut.xr.isPresenting ? ut.xr.getCamera() : en).getWorldPosition(new P())),
-      y = mi(cab.y - (ut.xr.isPresenting ? 0.5 : 0.32), 0.55, 1.5),
-      xsG = [-0.48, -0.16, 0.16, 0.48];
+      y = mi(cab.y - (ut.xr.isPresenting ? 0.45 : 0.3), 0.55, 1.5),
+      xsG = [-0.63, -0.21, 0.21, 0.63];
     globos.forEach((gl, k) => {
       (gl.g.position.set(xsG[k], y + Math.sin(vs * 1.5 + gl.fase) * 0.025, OBJ_Z),
         gl.pos.copy(gl.g.position),
@@ -5867,18 +5867,18 @@ void main() {
       return;
     }
     // Individual: empieza la cuenta regresiva
-    (Es(), (be.estado = "cuenta"), (be.t = 0), (be.ultimoSeg = -1));
+    (Es(), (Wt.visible = !0), (_c.visible = !0), (be.estado = "cuenta"), (be.t = 0), (be.ultimoSeg = -1));
   }
   function iniciarReto() {
     ((RT = { i: 0, correctas: 0, ganados: 0 }), Qu(!0), (Zn.mesh.visible = !0), siguientePregunta());
   }
   function siguientePregunta() {
     let p = generarPregunta(EDAD || "7-9"),
-      xs_ = [-0.36, 0, 0.36];
+      xs_ = [-0.46, 0, 0.46];
     Object.assign(RT, { p, t0: be.t, fase: "preg", fin: 0 });
     respuestas.forEach((r, k) => {
       (dibujarEtiqueta(r.et, String(p.opciones[k]), r.color),
-        r.g.position.set(xs_[k], Ui - 0.33, OBJ_Z),
+        r.g.position.set(xs_[k], Ui - 0.3, OBJ_Z),
         r.pos.copy(r.g.position),
         (r.g.visible = !0),
         r.g.scale.setScalar(1));
@@ -5989,6 +5989,8 @@ void main() {
       Qu(!0));
     (limpiarReto(), (RT = null));
     if (paraRonda) return;
+    // En el lobby la pi\xF1ata se oculta para que se vean bien los globos; aparece con la cuenta regresiva
+    ((Wt.visible = !1), (_c.visible = !1));
     EDAD = null;
     ((rng = Math.random), (MJ.enRonda = !1), (MJ.listo = !1), (MJ.primerListo = -1), (MJ.resultado = null), (MJ.ronda = "normal"), (MJ.marcadorTxt = ""));
     if (MJ.sala) {

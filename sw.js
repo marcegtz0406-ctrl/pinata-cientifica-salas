@@ -1,5 +1,5 @@
 // Guarda el juego en el dispositivo para que funcione sin internet.
-const CACHE = 'pinata-cientifica-v4-reto';
+const CACHE = 'pinata-cientifica-v5-distancia';
 const ARCHIVOS = ['./', './index.html', './juego.js', './red.js', './marcador.html', './manifest.webmanifest', './icono-192.png', './icono-512.png'];
 
 self.addEventListener('install', (e) => {
