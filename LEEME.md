@@ -50,12 +50,12 @@ En la portada del juego, en **"Este visor es:"**:
 
 | Etapa | Qué pasa |
 |---|---|
-| Lobby | Aparecen 4 globos: **4 a 6**, **7 a 9**, **10 a 12** y **13 o más** años. El niño le pega con el palo al **globo de su edad**. En modo individual eso empieza la ronda; en sala significa "estoy listo" (se puede cambiar de globo mientras espera). La ronda de sala empieza cuando **los 3 están listos** o **20 s después** del primero. |
+| Lobby | Aparecen 4 globos: **4 a 6**, **7 a 9**, **10 a 12** y **13 o más** años. Del control sale un **rayo láser**: el niño **apunta al globo de su edad y aprieta el GATILLO**. Los globos están arriba y lejos, donde va el letrero, para que no se elijan sin querer. En modo individual eso empieza la ronda; en sala significa "estoy listo" (se puede cambiar de globo mientras espera). La ronda de sala empieza cuando **los 3 están listos** o **20 s después** del primero. |
 | 3, 2, 1 | Cuenta regresiva. |
 | Piñata | **Todos golpean la misma piñata** (en sala, los golpes de todos cuentan). |
 | ¡Se rompió! | Gravedad de la Luna: todo cae más lento. |
 | Dulces y fruta | Los controles se vuelven ollas. Cada dulce o fruta = **10 puntos**, **estrella dorada = 30**. En sala caen los mismos para los 3 y si otro los atrapa primero, desaparecen. |
-| **Reto matemático** | **3 preguntas de 15 s** según la edad elegida. Frente al niño aparecen **3 dulces gigantes con números**: le pega con el palo al de la respuesta correcta. Correcta = **hasta +50** (más rápido, más puntos; mínimo +25). Una sola oportunidad por pregunta: si se equivoca o se acaba el tiempo, se muestra la respuesta con una explicación. |
+| **Reto matemático** | **3 preguntas de 15 s** según la edad elegida. Frente al niño aparecen **3 dulces gigantes con números**: **apunta con el rayo al de la respuesta correcta y aprieta el GATILLO**. Correcta = **hasta +50** (más rápido, más puntos; mínimo +25). Una sola oportunidad por pregunta: si se equivoca o se acaba el tiempo, se muestra la respuesta con una explicación. |
 | Resultado | Puntos de dulces + reto. En sala: tabla 1º, 2º, 3º y ganador (los que terminan antes esperan a los demás). |
 | Empate | Desempate de 30 s solo para los empatados (solo atrapar, sin reto). |
 | Fin | Vuelve solo a los **globos de edad** para el siguiente niño. |
@@ -88,7 +88,7 @@ Los jugadores **no** deben estar juntos en la vida real. Aunque en el juego comp
 
 1. Configura 2 o 3 visores como Sala A con jugadores distintos.
 2. Conéctalos al mismo hotspot que usarás mañana.
-3. Entra a VR en todos y pégale al globo de tu edad: deben arrancar juntos.
+3. Entra a VR en todos, apunta al globo de tu edad y aprieta el gatillo: deben arrancar juntos.
 4. Golpea la piñata en un visor y revisa que se mueva en los otros.
 5. Abre `marcador.html` en una laptop y revisa que aparezcan los puntos.
 

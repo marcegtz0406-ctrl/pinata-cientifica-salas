@@ -4780,7 +4780,7 @@ void main() {
         e.addEventListener("disconnected", () => {
           ((s.conectado = !1), (s.activo = !1), (s.fuente = null));
         }),
-        e.addEventListener("selectstart", () => ju()),
+        e.addEventListener("selectstart", () => ju(s)),
         e.addEventListener("squeezestart", () => {
           s.apretando = !0;
         }),
@@ -5629,7 +5629,10 @@ void main() {
       { id: "13+", txt: "13 o m\xE1s", color: "#ffb000" },
     ],
     EDAD = null,
-    OBJ_Z = -0.95, // a la distancia de la punta del palo
+    Z_GLOBOS = -2.2, // lejos, a la altura del letrero: se eligen apuntando, no golpeando
+    Z_RESP = -1.6,
+    ESC_GLOBO = 2,
+    ESC_RESP = 1.6,
     RT = null,
     entero = (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
     elige = (arr) => arr[Math.floor(Math.random() * arr.length)],
@@ -5771,12 +5774,52 @@ void main() {
     (s.scale.set(1, 1.15, 1), g.add(s));
     let nudo = new Qe(new wi(0.022, 0.035, 8), mat);
     ((nudo.position.y = -0.135), (nudo.rotation.x = Math.PI), g.add(nudo));
-    let hilo = new Qe(new kn(0.002, 0.002, 0.3, 4), new Ct({ color: "#ffffff" }));
-    ((hilo.position.y = -0.3), g.add(hilo));
+    let hilo = new Qe(new kn(0.002, 0.002, 0.12, 4), new Ct({ color: "#ffffff" }));
+    ((hilo.position.y = -0.2), g.add(hilo));
     let et = etiqueta(0.21, 0.13, e.txt + "\na\xF1os", e.color);
     (et.mesh.position.set(0, 0, 0.13), g.add(et.mesh), (g.visible = !1), ft.add(g));
     return { edad: e, g, fase: k * 1.3, pos: new P() };
   });
+  // L\xEDnea de ayuda debajo de los globos
+  var pista = etiqueta(1.9, 0.2, "", "#ffd400"),
+    pistaTxt = "";
+  ((pista.mesh.visible = !1), ft.add(pista.mesh));
+  // Rayo l\xE1ser de cada control para apuntar (globos y respuestas)
+  for (let c of bs) {
+    let mat = new Ti({ color: "#ffffff", transparent: !0, opacity: 0.85 }),
+      linea = new as(new dt().setFromPoints([new P(0, 0, -Co), new P(0, 0, -3)]), mat),
+      punto = new Qe(new ln(0.018, 10, 8), new Hn({ color: "#ffd400", fog: !1 }));
+    ((linea.visible = punto.visible = !1), c.ctrl.add(linea), c.ctrl.add(punto), (c.laser = { linea, mat, punto }), (c.apunta = -1));
+  }
+  // \xBFA qu\xE9 objetivo apunta cada control? (centros en coordenadas del juego)
+  var _o = new P(),
+    _d = new P(),
+    _c0 = new P();
+  var PRUEBA_RAYO = !1;
+  function apuntar(manos, centros, radio, activo) {
+    for (let c of bs) {
+      c.apunta = -1;
+      let ver = activo && (ut.xr.isPresenting || PRUEBA_RAYO) && (c.activo || PRUEBA_RAYO) && (manos.includes(c) || PRUEBA_RAYO);
+      ((c.laser.linea.visible = ver), (c.laser.punto.visible = !1));
+      if (!ver) continue;
+      (c.ctrl.getWorldPosition(_o), _d.set(0, 0, -1).transformDirection(c.ctrl.matrixWorld));
+      let mejor = 1e9;
+      centros.forEach((cl, k) => {
+        _c0.copy(cl);
+        ft.localToWorld(_c0);
+        let t = _c0.clone().sub(_o).dot(_d);
+        if (t < 0.3) return;
+        let dist = _o.clone().addScaledVector(_d, t).distanceTo(_c0);
+        dist < radio && t < mejor && ((mejor = t), (c.apunta = k));
+      });
+      let largo = c.apunta >= 0 ? mejor : 3;
+      (c.laser.linea.geometry.attributes.position.setXYZ(1, 0, 0, -largo),
+        (c.laser.linea.geometry.attributes.position.needsUpdate = !0),
+        c.laser.mat.color.set(c.apunta >= 0 ? "#ffd400" : "#ffffff"),
+        c.apunta >= 0 && (c.laser.punto.position.set(0, 0, -largo), (c.laser.punto.visible = !0)));
+    }
+    return bs.reduce((r, c) => (c.apunta >= 0 ? c.apunta : r), -1);
+  }
   // Dulces gigantes con las respuestas (reto)
   var respuestas = ["#ff3b8d", "#2f8bff", "#ffb000"].map((col) => {
     let g = new qt(),
@@ -5800,16 +5843,16 @@ void main() {
     ((visuales.length = 0), (signoMas.mesh.visible = !1));
     if (!grupos) return;
     let tipos = ["colacion", "chocolate"],
-      esp = 0.19,
+      esp = 0.26,
       ancho = grupos.reduce((a, b) => a + b, 0) + (grupos.length - 1) * 1.2,
       x = (-(ancho - 1) * esp) / 2,
-      y = Ui + 0.1,
-      z = -1.7;
+      y = Ui + 0.13,
+      z = -2.3;
     grupos.forEach((n, gi) => {
       let tipo = tipos[gi % tipos.length];
       for (let k = 0; k < n; k++) {
         let m = new Qe(W0[tipo], $u[tipo]);
-        (m.scale.setScalar(1.5), m.position.set(x, y, z), m.rotation.set(0.35, 0.3, 0), ft.add(m), visuales.push(m), (x += esp));
+        (m.scale.setScalar(2.2), m.position.set(x, y, z), m.rotation.set(0.35, 0.3, 0), ft.add(m), visuales.push(m), (x += esp));
       }
       gi < grupos.length - 1 && (signoMas.mesh.position.set(x + esp * 0.1 - esp * 0.5 + esp * 0.5, y, z), (signoMas.mesh.visible = !0), (x += esp * 1.2));
     });
@@ -5843,22 +5886,34 @@ void main() {
   function tickLobby(manos) {
     let ver = be.estado === "inicio" && Uo.style.display === "none";
     for (let gl of globos) gl.g.visible = ver;
-    if (!ver) return;
-    let cab = ft.worldToLocal((ut.xr.isPresenting ? ut.xr.getCamera() : en).getWorldPosition(new P())),
-      y = mi(cab.y - (ut.xr.isPresenting ? 0.45 : 0.3), 0.55, 1.5),
-      xsG = [-0.63, -0.21, 0.21, 0.63];
+    pista.mesh.visible = ver;
+    // En el lobby, los globos ocupan el lugar del letrero; el letrero vuelve al empezar la ronda
+    No.mesh.visible = !ver;
+    if (!ver) {
+      be.estado !== "reto" && apuntar(manos, [], 0, !1);
+      return;
+    }
+    let xsG = [-0.9, -0.3, 0.3, 0.9],
+      hover = apuntar(
+        manos,
+        globos.map((g) => g.pos),
+        0.26,
+        !0,
+      );
+    xn && !ut.xr.isPresenting && (hover = clicObjetivo(globos.map((g) => g.pos), 0.3));
     globos.forEach((gl, k) => {
-      (gl.g.position.set(xsG[k], y + Math.sin(vs * 1.5 + gl.fase) * 0.025, OBJ_Z),
+      (gl.g.position.set(xsG[k], Ui + 0.5 + Math.sin(vs * 1.5 + gl.fase) * 0.03, Z_GLOBOS),
         gl.pos.copy(gl.g.position),
-        gl.g.scale.setScalar(EDAD === gl.edad.id ? 1.25 : 1),
+        gl.g.scale.setScalar(ESC_GLOBO * (EDAD === gl.edad.id ? 1.2 : hover === k ? 1.12 : 1)),
         (gl.g.rotation.y = Math.sin(vs + gl.fase) * 0.15));
     });
-    let k = golpeObjetivos(
-      manos,
-      globos.map((g) => g.pos),
-      0.15,
-    );
-    k >= 0 && elegirEdad(globos[k]);
+    pista.mesh.position.set(0, Ui + 0.02, Z_GLOBOS + 0.1);
+    let txt = MJ.sala && enSala() && MJ.listo
+      ? `\xA1Listo (${textoEdad(EDAD)})! Esperando a los dem\xE1s\u2026`
+      : xn && !ut.xr.isPresenting
+        ? "Haz CLIC en el globo de tu edad"
+        : "Apunta al globo de tu edad y aprieta el GATILLO";
+    txt !== pistaTxt && ((pistaTxt = txt), dibujarEtiqueta(pista, txt, "#ffd400"));
   }
   function elegirEdad(gl) {
     (Sc(), (EDAD = gl.edad.id), bc(gl.pos.clone(), 40, 1), pi.beep(!0), Xu(`${gl.edad.txt} a\xF1os`, "\xA1Elegido!", gl.pos.clone().add(new P(0, 0.28, 0)), gl.edad.color));
@@ -5874,18 +5929,20 @@ void main() {
   }
   function siguientePregunta() {
     let p = generarPregunta(EDAD || "7-9"),
-      xs_ = [-0.46, 0, 0.46];
+      xs_ = [-0.6, 0, 0.6];
     Object.assign(RT, { p, t0: be.t, fase: "preg", fin: 0 });
     respuestas.forEach((r, k) => {
       (dibujarEtiqueta(r.et, String(p.opciones[k]), r.color),
-        r.g.position.set(xs_[k], Ui - 0.3, OBJ_Z),
+        r.g.position.set(xs_[k], Ui - 0.42, Z_RESP),
         r.pos.copy(r.g.position),
         (r.g.visible = !0),
-        r.g.scale.setScalar(1));
+        r.g.scale.setScalar(ESC_RESP));
     });
     (mostrarVisual(p.visual),
       di(`RETO MATEM\xC1TICO \xB7 ${RT.i + 1} de ${RETO_N}`, p.texto, {
-        pie: `P\xE9gale con el palo al dulce con la respuesta \xB7 \xA1hasta +${RETO_MAX} puntos!`,
+        pie: xn && !ut.xr.isPresenting
+          ? `Haz CLIC en el dulce con la respuesta \xB7 \xA1hasta +${RETO_MAX} puntos!`
+          : `Apunta al dulce con la respuesta y aprieta el GATILLO \xB7 \xA1hasta +${RETO_MAX}!`,
         tam: 50,
         tamTitulo: 52,
         borde: "#7dff9b",
@@ -5899,9 +5956,9 @@ void main() {
       bien = k >= 0 && p.opciones[k] === p.r,
       kc = p.opciones.indexOf(p.r),
       rc = respuestas[kc];
-    ((RT.fase = "resp"), (RT.fin = be.t + (bien ? 3 : 5.5)));
+    ((RT.fase = "resp"), (RT.fin = be.t + (bien ? 3 : 5.5)), apuntar([], [], 0, !1));
     respuestas.forEach((r, j) => (r.g.visible = j === kc || j === k));
-    rc.g.scale.setScalar(1.3);
+    rc.g.scale.setScalar(ESC_RESP * 1.25);
     if (bien) {
       let pts = Math.round(RETO_MAX - ((RETO_MAX / 2) * Math.min(seg, RETO_SEG)) / RETO_SEG);
       (RT.correctas++, (RT.ganados += pts), (be.puntos += pts));
@@ -5921,7 +5978,7 @@ void main() {
     be.ultimoSeg = -1;
   }
   function limpiarReto() {
-    (respuestas.forEach((r) => (r.g.visible = !1)), mostrarVisual(null));
+    (respuestas.forEach((r) => (r.g.visible = !1)), mostrarVisual(null), bs.forEach((c) => c.laser && ((c.laser.linea.visible = !1), (c.laser.punto.visible = !1), (c.apunta = -1))));
   }
   function tickReto(manos) {
     if (!RT) return;
@@ -5930,13 +5987,15 @@ void main() {
       let s = RETO_SEG - (t.t - RT.t0),
         r = Math.ceil(s);
       r !== t.ultimoSeg && ((t.ultimoSeg = r), Du(zu(s), "PUNTOS", String(t.puntos)), r <= 5 && r > 0 && pi.beep(!1));
-      respuestas.forEach((x, j) => (x.g.rotation.y = Math.sin(vs * 2 + j) * 0.25));
-      let k = golpeObjetivos(
+      let hover = apuntar(
         manos,
         respuestas.map((x) => x.pos),
-        0.14,
+        0.2,
+        !0,
       );
-      k >= 0 ? responder(k) : s <= 0 && responder(-1);
+      xn && !ut.xr.isPresenting && (hover = clicObjetivo(respuestas.map((x) => x.pos), 0.22));
+      respuestas.forEach((x, j) => ((x.g.rotation.y = Math.sin(vs * 2 + j) * 0.25), x.g.scale.setScalar(ESC_RESP * (hover === j ? 1.12 : 1))));
+      s <= 0 && responder(-1);
     } else if (t.t >= RT.fin) (RT.i++, RT.i < RETO_N ? siguientePregunta() : (limpiarReto(), yr("final")));
   }
   var hayReto = () => RETO_N > 0 && !be.espectador && !(MJ.enRonda && MJ.ronda === "desempate");
@@ -6009,31 +6068,27 @@ void main() {
     for (let e of bs) ((e.palo.visible = i), (e.ollita.visible = !1), (e.tienePrev = !1));
     ((Jn.visible = i && xn && !ut.xr.isPresenting), (Bi.ollita.visible = !1), (Bi.tienePrev = !1), (be.conOllas = !i));
   }
-  function ju() {
+  function ju(ctrl) {
     Sc();
+    // En el visor: el control que apunta elige; en PC: el clic sobre el objeto
+    let apuntado = (lista, radioPC) => (ctrl ? ctrl.apunta : clicObjetivo(lista.map((x) => x.pos), radioPC));
     if (be.estado === "reto" && RT && RT.fase === "preg") {
-      // En PC el clic contesta; en el visor se contesta golpeando el dulce
-      let k = clicObjetivo(
-        respuestas.map((x) => x.pos),
-        0.16,
-      );
-      k >= 0 && responder(k);
+      let k = apuntado(respuestas, 0.22);
+      k >= 0 ? responder(k) : Xu("Apunta a un dulce", "y aprieta el gatillo", new P(0, Ui - 0.1, -1.3), "#ffd400");
       return;
     }
     if (be.estado !== "inicio") return;
-    // La ronda empieza al elegir la edad (golpeando un globo). El gatillo solo lo recuerda.
-    let k = clicObjetivo(
-      globos.map((g) => g.pos),
-      0.17,
-    );
+    let k = apuntado(globos, 0.3);
     if (k >= 0) return elegirEdad(globos[k]);
-    Xu("\xA1P\xE9gale al globo", "de tu edad!", new P(0, Ui - 0.05, -0.75), "#ffd400");
+    Xu("Apunta a un globo", "y aprieta el gatillo", new P(0, Ui + 0.15, -1.4), "#ffd400");
   }
   function yr(i) {
     let multi = MJ.enRonda && MJ.jugando.length > 1;
     if (((be.estado = i), (be.t = 0), (be.ultimoSeg = -1), i === "pinata"))
       ((Zn.mesh.visible = !0),
-        di("\xA1ROMPE LA PI\xD1ATA!", Io[be.datoIdx], {
+        di("\xA1ROMPE LA PI\xD1ATA!", `1) Rompe la pi\xF1ata con el palo.
+2) Atrapa dulces y fruta con tus ollas.
+3) Reto matem\xE1tico: \xA1hasta +${RETO_MAX} por respuesta!`, {
           pie: multi ? `Entre todos: ${be.meta} golpes para romperla` : `P\xE9gale ${be.meta} veces con el palo`,
         }),
         (be.datoEn = 0));
@@ -6149,7 +6204,7 @@ TOTAL: ${be.puntos} puntos`,
     else if (xn) {
       let t = Bi;
       ((t.activo = !0), Bu.setFromCamera(fc, en));
-      let n = be.estado === "inicio" || be.estado === "reto" ? OBJ_Z : be.estado === "fruta" ? -0.6 : dc.z,
+      let n = be.estado === "inicio" ? Z_GLOBOS : be.estado === "reto" ? Z_RESP : be.estado === "fruta" ? -0.6 : dc.z,
         s = new Kt(new P(0, 0, 1), -n),
         r = new P();
       if (!Bu.ray.intersectPlane(s, r)) return [];
@@ -6341,6 +6396,19 @@ TOTAL: ${be.puntos} puntos`,
       Fi,
       golpe: () => be.estado === "pinata" && q0(Bi, new P(0, 0, -6), Wt.position.clone()),
       edad: (id) => be.estado === "inicio" && elegirEdad(globos.find((g) => g.edad.id === id) || globos[1]),
+      // Simula un control en la posici\xF3n de la cabeza apuntando a un objetivo (o al vac\xEDo)
+      rayo: (destino) => {
+        PRUEBA_RAYO = !0;
+        let c = bs[0],
+          o = ft.localToWorld(new P(0.15, Ui - 0.3, 0)),
+          d = destino ? ft.localToWorld(destino.clone()) : ft.localToWorld(new P(0, Ui + 2, -1));
+        (c.ctrl.position.copy(o), c.ctrl.lookAt(d), c.ctrl.rotateY(Math.PI), c.ctrl.updateMatrix(), c.ctrl.updateMatrixWorld(!0));
+        return !0;
+      },
+      apunta: () => bs[0].apunta,
+      gatillo: () => ju(bs[0]),
+      globo: (k) => globos[k].pos.clone(),
+      resp: (k) => respuestas[k].pos.clone(),
       reto: () => RT && { fase: RT.fase, i: RT.i, p: RT.p, correctas: RT.correctas, ganados: RT.ganados },
       contestar: (bien) => {
         if (!RT || RT.fase !== "preg") return !1;
