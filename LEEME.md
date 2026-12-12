@@ -2,7 +2,9 @@
 
 Juego de realidad virtual para Meta Quest 3 / 3S. Funciona desde el navegador del visor y no hay que instalar nada.
 
-**Nuevo: salas de 3 jugadores.** Los 3 rompen la misma piñata entre todos y luego compiten por los mismos dulces y la misma fruta. Gana quien junte más puntos. Si hay empate, juegan un desempate solo los empatados.
+**Nuevo: globos de edad, reto matemático y música navideña.**
+
+**Salas de 3 jugadores.** Los 3 rompen la misma piñata entre todos y luego compiten por los mismos dulces y la misma fruta. Gana quien junte más puntos. Si hay empate, juegan un desempate solo los empatados.
 
 Con 6 visores se arman **2 salas**: Sala A (3 visores) y Sala B (3 visores).
 
@@ -44,18 +46,30 @@ En la portada del juego, en **"Este visor es:"**:
 - Lo más seguro: **un celular con datos compartiendo internet (hotspot)** y los 6 visores conectados a ese wifi. Algunos wifi escolares bloquean este tipo de conexión.
 - **Si se va el internet, el juego no se traba:** ese visor sigue jugando en modo individual. En el panel de la izquierda dirá *"Sin internet: juego individual"*.
 
-## 4. Cómo se juega una ronda en sala (90 segundos)
+## 4. Cómo se juega una ronda
 
 | Etapa | Qué pasa |
 |---|---|
-| Lobby | Cada jugador aprieta el **gatillo** cuando está listo. A la izquierda ve un panel con los 3 jugadores. La ronda empieza cuando **los 3 están listos**, o **20 s después** del primero que estuvo listo (el que no alcanzó, espera la siguiente). |
-| 3, 2, 1 | Cuenta regresiva al mismo tiempo en los 3 visores. |
-| Piñata | **Todos golpean la misma piñata.** Se necesitan 18 golpes entre los 3 (cuenta los golpes de todos). Cuando otro jugador golpea, la piñata se mueve y aparece su nombre. Se ven los palos de los demás en su color. |
+| Lobby | Aparecen 4 globos: **4 a 6**, **7 a 9**, **10 a 12** y **13 o más** años. El niño le pega con el palo al **globo de su edad**. En modo individual eso empieza la ronda; en sala significa "estoy listo" (se puede cambiar de globo mientras espera). La ronda de sala empieza cuando **los 3 están listos** o **20 s después** del primero. |
+| 3, 2, 1 | Cuenta regresiva. |
+| Piñata | **Todos golpean la misma piñata** (en sala, los golpes de todos cuentan). |
 | ¡Se rompió! | Gravedad de la Luna: todo cae más lento. |
-| Dulces y fruta | Los controles se vuelven ollas. **Caen los mismos dulces y frutas para los 3**: si otro los atrapa primero, desaparecen. Las ollas de colores son las de los otros jugadores. Colación, chocolate, caramelo, tamarindo y frutas = +1. **Estrella dorada = +3.** |
-| Resultado | Todos ven la tabla: 1º, 2º, 3º y el ganador. |
-| Empate | Si los primeros lugares empatan: **desempate de 30 s solo para los empatados** (solo atrapar). Los demás lo ven en vivo desde su visor. Si vuelven a empatar, se repite (máximo 3 veces). |
-| Fin | A los 15 s vuelve solo al lobby para los siguientes jugadores. |
+| Dulces y fruta | Los controles se vuelven ollas. Cada dulce o fruta = **10 puntos**, **estrella dorada = 30**. En sala caen los mismos para los 3 y si otro los atrapa primero, desaparecen. |
+| **Reto matemático** | **3 preguntas de 15 s** según la edad elegida. Frente al niño aparecen **3 dulces gigantes con números**: le pega con el palo al de la respuesta correcta. Correcta = **hasta +50** (más rápido, más puntos; mínimo +25). Una sola oportunidad por pregunta: si se equivoca o se acaba el tiempo, se muestra la respuesta con una explicación. |
+| Resultado | Puntos de dulces + reto. En sala: tabla 1º, 2º, 3º y ganador (los que terminan antes esperan a los demás). |
+| Empate | Desempate de 30 s solo para los empatados (solo atrapar, sin reto). |
+| Fin | Vuelve solo a los **globos de edad** para el siguiente niño. |
+
+**Tipos de pregunta por edad**
+
+- **4 a 6:** contar dulces que aparecen flotando, sumas hasta 10. (Conviene que alguien del staff les lea la pregunta.)
+- **7 a 9:** sumas y restas hasta 100, tablas del 2, 5 y 10.
+- **10 a 12:** multiplicación, división y fracciones sencillas.
+- **13 o más:** porcentajes, ecuaciones sencillas y una pregunta de la gravedad de la Luna.
+
+Las preguntas se inventan al azar en cada turno, así que no se repiten entre niños.
+
+**Música:** villancicos tradicionales (sin derechos de autor). Suave en el lobby y el reto; más rápida con cascabeles durante la ronda. Se apaga con el botón "🎵 Música navideña" de la portada.
 
 **Reinicio de emergencia:** mantén apretados los **dos botones laterales (grip)** por 2 segundos.
 
@@ -74,7 +88,7 @@ Los jugadores **no** deben estar juntos en la vida real. Aunque en el juego comp
 
 1. Configura 2 o 3 visores como Sala A con jugadores distintos.
 2. Conéctalos al mismo hotspot que usarás mañana.
-3. Entra a VR en todos y aprieta el gatillo: deben arrancar juntos.
+3. Entra a VR en todos y pégale al globo de tu edad: deben arrancar juntos.
 4. Golpea la piñata en un visor y revisa que se mueva en los otros.
 5. Abre `marcador.html` en una laptop y revisa que aparezcan los puntos.
 
@@ -85,6 +99,7 @@ Agrega esto al final del link:
 - `?duracion=60`: ronda más corta (lo normal es 90).
 - `?golpes=6`: piñata más fácil (en sala se suman 4 golpes por cada jugador extra).
 - `?desempate=20`: desempate más corto (lo normal es 30).
+- `?preguntas=1`: número de preguntas del reto (de 0 a 5; lo normal es 3; 0 quita el reto).
 - Se pueden combinar: `?duracion=75&desempate=20`
 
 > Si usas ajustes, ponlos **igual en los 3 visores de la sala**.

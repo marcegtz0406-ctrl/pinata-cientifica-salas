@@ -41,7 +41,7 @@
 (function () {
   var COLOR = { 1: '#ff3b5c', 2: '#2f8bff', 3: '#2ecc40' };
   var NOMBRE = { 1: 'Rojo', 2: 'Azul', 3: 'Verde' };
-  var ESTADOS = { inicio: 'en espera', cuenta: '¡3, 2, 1!', pinata: 'golpeando la piñata', rompe: '¡se rompió!', fruta: 'atrapando', espera: 'contando…', resultado: 'resultado', espectador: 'mirando' };
+  var ESTADOS = { inicio: 'en espera', cuenta: '¡3, 2, 1!', pinata: 'golpeando la piñata', rompe: '¡se rompió!', fruta: 'atrapando', reto: 'reto matemático', espera: 'contando…', resultado: 'resultado', espectador: 'mirando' };
   var salas = {};
   var main = document.getElementById('salas');
 
@@ -70,7 +70,7 @@
         s.jugando = m.jugando || []; s.ronda = m.ronda; s.ganadores = [];
         s.jugando.forEach(function (k) { s.jug[k].pts = 0; });
         s.aviso = m.ronda === 'desempate' ? '¡DESEMPATE! ' + s.jugando.map(function (k) { return 'J' + k; }).join(' vs ') : '¡Empieza la ronda!';
-      } else if (m.t === 'atrapa') {
+      } else if (m.t === 'atrapa' || m.t === 'bonus') {
         p.pts += m.pts | 0; p.pop = true;
       } else if (m.t === 'fin') {
         p.pts = m.pts | 0;

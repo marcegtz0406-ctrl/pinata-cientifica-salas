@@ -4251,7 +4251,7 @@ void main() {
         nombre: "Tejocote",
         color: "#f2a516",
         peso: 16,
-        pts: 1,
+        pts: 10,
         dato: "El tejocote es una fruta mexicana muy rica en pectina, una fibra que espesa el ponche y las mermeladas.",
       },
       {
@@ -4259,7 +4259,7 @@ void main() {
         nombre: "Guayaba",
         color: "#c9d94a",
         peso: 16,
-        pts: 1,
+        pts: 10,
         dato: "La guayaba tiene unas 4 veces m\xE1s vitamina C que la naranja.",
       },
       {
@@ -4267,7 +4267,7 @@ void main() {
         nombre: "Ca\xF1a de az\xFAcar",
         color: "#c8b26a",
         peso: 14,
-        pts: 1,
+        pts: 10,
         dato: "La ca\xF1a contiene sacarosa (C12H22O11): una mol\xE9cula de glucosa unida a una de fructosa.",
       },
       {
@@ -4275,7 +4275,7 @@ void main() {
         nombre: "Mandarina",
         color: "#ff7b1c",
         peso: 14,
-        pts: 1,
+        pts: 10,
         dato: "El color naranja de la mandarina viene de pigmentos llamados carotenoides.",
       },
       {
@@ -4283,7 +4283,7 @@ void main() {
         nombre: "Canela",
         color: "#8a4421",
         peso: 12,
-        pts: 1,
+        pts: 10,
         dato: "El aroma de la canela viene de una mol\xE9cula llamada cinamaldeh\xEDdo.",
       },
       {
@@ -4291,7 +4291,7 @@ void main() {
         nombre: "Cacahuate",
         color: "#dcb57d",
         peso: 12,
-        pts: 1,
+        pts: 10,
         dato: "El cacahuate no es una nuez: es una leguminosa, \xA1y su fruto madura bajo la tierra!",
       },
       {
@@ -4299,7 +4299,7 @@ void main() {
         nombre: "Piloncillo",
         color: "#6b3410",
         peso: 10,
-        pts: 1,
+        pts: 10,
         dato: "El piloncillo es jugo de ca\xF1a hervido: al calentarse, el az\xFAcar se carameliza y se vuelve caf\xE9.",
       },
       {
@@ -4307,7 +4307,7 @@ void main() {
         nombre: "Colaci\xF3n",
         color: "#ff6fb5",
         peso: 16,
-        pts: 1,
+        pts: 10,
         dato: "La colaci\xF3n crece capa por capa de az\xFAcar alrededor de un centro, igual que se forma un granizo.",
       },
       {
@@ -4315,7 +4315,7 @@ void main() {
         nombre: "Chocolate",
         color: "#5a2e1a",
         peso: 14,
-        pts: 1,
+        pts: 10,
         dato: "La manteca de cacao se derrite cerca de 34 \xB0C, justo debajo de la temperatura de tu boca: por eso se deshace al comerlo.",
       },
       {
@@ -4323,7 +4323,7 @@ void main() {
         nombre: "Caramelo",
         color: "#ff2d2d",
         peso: 14,
-        pts: 1,
+        pts: 10,
         dato: "Al calentar el az\xFAcar a unos 160 \xB0C sus mol\xE9culas se rompen y forman cientos de compuestos nuevos: es la caramelizaci\xF3n.",
       },
       {
@@ -4331,15 +4331,15 @@ void main() {
         nombre: "Dulce de tamarindo",
         color: "#9a5220",
         peso: 12,
-        pts: 1,
+        pts: 10,
         dato: "El tamarindo es \xE1cido por el \xE1cido tart\xE1rico, el mismo de algunos polvos para hornear.",
       },
       {
         id: "estrella",
-        nombre: "\xA1Estrella bonus! +3",
+        nombre: "\xA1Estrella bonus! +30",
         color: "#ffd400",
         peso: 6,
-        pts: 3,
+        pts: 30,
         dato: "Las estrellas brillan por fusi\xF3n nuclear: unen \xE1tomos de hidr\xF3geno para formar helio.",
       },
     ],
@@ -5014,7 +5014,7 @@ void main() {
   function modoMusicaDeseado() {
     let e = be.estado;
     if (Uo.style.display !== "none") return null; // en la portada no suena
-    if (e === "inicio") return "lobby";
+    if (e === "inicio" || e === "reto") return "lobby";
     if (e === "pinata" || e === "rompe" || e === "fruta") return "ronda";
     if ((e === "final" || e === "resultado") && be.t > 2.5) return "lobby";
     return null; // cuenta regresiva y conteo: silencio para oír los avisos
@@ -5299,6 +5299,7 @@ void main() {
     else if (!MJ.enRonda || !MJ.participantes.includes(j)) return;
     else if (m.t === "golpe") golpeRemoto(j, m);
     else if (m.t === "atrapa") atrapaRemoto(j, m);
+    else if (m.t === "bonus") MJ.puntos[j] = (MJ.puntos[j] || 0) + (m.pts | 0);
     else if (m.t === "fin") ((MJ.finales[j] = m.pts | 0), (MJ.puntos[j] = m.pts | 0));
     else if (m.t === "pose") poseRemota(j, m);
   }
@@ -5325,7 +5326,7 @@ void main() {
       be.meta = Tr + 4 * (MJ.jugando.length - 1);
     } else {
       // Desempate: solo atrapar. La pi\xF1ata ya est\xE1 rota.
-      (Ku(), (Wt.visible = !1), (_c.visible = !1));
+      (Ku(), (Wt.visible = !1), (_c.visible = !1), limpiarReto(), (RT = null));
       Object.assign(be, { golpes: 0, maxF: 0, atrapadas: 0, puntos: 0, soltadas: 0 });
     }
     ((be.espectador = !soy), (be.estado = "cuenta"), (be.t = 0), (be.ultimoSeg = -1), (MJ.marcadorTxt = ""));
@@ -5384,7 +5385,7 @@ void main() {
     let k = Fi.findIndex((f) => f.id === id);
     if (k >= 0) {
       let f = Fi[k];
-      (Xu(`${etiquetaJ(j)} +${m.pts | 0}`, f.tipo.nombre.replace("\xA1Estrella bonus! +3", "Estrella"), f.mesh.position.clone().add(new P(0, 0.12, 0)), COLOR_J[j]),
+      (Xu(`${etiquetaJ(j)} +${m.pts | 0}`, f.tipo.nombre.replace("\xA1Estrella bonus! +30", "Estrella"), f.mesh.position.clone().add(new P(0, 0.12, 0)), COLOR_J[j]),
         bc(f.mesh.position.clone(), 10, 0.6),
         ft.remove(f.mesh),
         Fi.splice(k, 1));
@@ -5462,7 +5463,7 @@ void main() {
       let pres = otrosPresentes();
       for (let j = 1; j <= 3; j++) {
         let txt, ok;
-        if (j === MJ.jugador) ((txt = MJ.listo ? "\xA1LISTO!" : "aprieta el gatillo"), (ok = MJ.listo));
+        if (j === MJ.jugador) ((txt = MJ.listo ? "\xA1LISTO!" : "elige tu edad"), (ok = MJ.listo));
         else if (!pres.includes(j)) ((txt = "sin conectar"), (ok = null));
         else {
           let o = MJ.otros[j];
@@ -5515,7 +5516,11 @@ void main() {
     for (let n of bs) ((n.ollita.visible = !1), (n.palo.visible = !1));
     ((Bi.ollita.visible = !1), (Jn.visible = !1), (Zn.mesh.visible = !1));
     be.espectador || ((MJ.finales[MJ.jugador] = be.puntos), (MJ.puntos[MJ.jugador] = be.puntos), enviar({ t: "fin", pts: be.puntos }));
-    di("\xA1TIEMPO!", "Contando los dulces y la fruta de cada jugador…", { tam: 46 });
+    di(
+      RT ? "\xA1RETO TERMINADO!" : "\xA1TIEMPO!",
+      (RT ? `Contestaste bien ${RT.correctas} de ${RETO_N} (+${RT.ganados} puntos).\n` : "") + "Esperando a que todos terminen…",
+      { tam: 46 },
+    );
     pi.final();
   }
   function calcularResultado() {
@@ -5572,7 +5577,9 @@ void main() {
     if (be.estado === "inicio") (MJ.enRonda = !1), revisarArranque();
     else if (be.estado === "espera") {
       let faltan = MJ.jugando.filter((j) => MJ.finales[j] === void 0 && (j === MJ.jugador || presente(MJ.otros[j])));
-      (!faltan.length || be.t > 3.5) && calcularResultado();
+      // Si alguien sigue en su reto matem\xE1tico, se le espera (m\xE1ximo ~75 s)
+      let ocupados = faltan.some((j) => j !== MJ.jugador && ["fruta", "reto"].includes(MJ.otros[j]?.estado));
+      (!faltan.length || (be.t > 3.5 && !ocupados) || be.t > 75) && calcularResultado();
     } else if (be.estado === "resultado") {
       let r = MJ.resultado;
       if (r.desempate) {
@@ -5592,19 +5599,347 @@ void main() {
     }
   }
   function textoLobby(forzar) {
-    let pie = MJ.listo ? "\xA1Listo! Esperando a los dem\xE1s jugadores…" : xn && !ut.xr.isPresenting ? "Haz CLIC cuando est\xE9s listo" : "Aprieta el GATILLO cuando est\xE9s listo";
-    enSala() || (pie = xn && !ut.xr.isPresenting ? "Haz CLIC para empezar" : "Aprieta el GATILLO para empezar");
-    let clave = pie + enSala();
+    let pie = MJ.listo
+      ? `\xA1Listo (${textoEdad(EDAD)})! Esperando a los dem\xE1s… Puedes cambiar de globo.`
+      : "P\xE9gale con el palo al GLOBO DE TU EDAD para estar listo";
+    enSala() || (pie = "P\xE9gale con el palo al GLOBO DE TU EDAD para empezar");
+    let clave = pie + enSala() + EDAD;
     if (!forzar && clave === MJ.lobbyTxt) return;
     MJ.lobbyTxt = clave;
     di(
       `SALA ${MJ.sala} \xB7 ${etiquetaJ(MJ.jugador)}`,
       `1) Rompan la pi\xF1ata entre todos con el palo.
 2) Atrapa con tus ollas la mayor cantidad de dulces y fruta.
+3) Reto matem\xE1tico: \xA1hasta +${RETO_MAX} por respuesta!
 \xA1Gana quien junte m\xE1s puntos!`,
       { pie, tamTitulo: 66, tam: 40, borde: COLOR_J[MJ.jugador] },
     );
   }
+  // ======================= RETO MATEM\xC1TICO POR EDADES =======================
+  var RETO_N = (() => {
+      let v = parseInt(Hu.get("preguntas"));
+      return isNaN(v) ? 3 : mi(v, 0, 5);
+    })(),
+    RETO_SEG = 15,
+    RETO_MAX = 50, // puntos por respuesta correcta inmediata (baja hasta la mitad al final del tiempo)
+    EDADES = [
+      { id: "4-6", txt: "4 a 6", color: "#ff6fb5" },
+      { id: "7-9", txt: "7 a 9", color: "#2f8bff" },
+      { id: "10-12", txt: "10 a 12", color: "#2ecc40" },
+      { id: "13+", txt: "13 o m\xE1s", color: "#ffb000" },
+    ],
+    EDAD = null,
+    OBJ_Z = -0.55,
+    RT = null,
+    entero = (a, b) => a + Math.floor(Math.random() * (b - a + 1)),
+    elige = (arr) => arr[Math.floor(Math.random() * arr.length)],
+    textoEdad = (id) => (EDADES.find((e) => e.id === id) || EDADES[1]).txt + " a\xF1os";
+  function conOpciones(p, candidatos) {
+    let ops = [p.r];
+    for (let c of candidatos.concat([p.r + 1, p.r - 1, p.r + 2, p.r - 2, p.r + 3, p.r + 5, p.r + 10]))
+      ops.length < 3 && Number.isInteger(c) && c > 0 && !ops.includes(c) && ops.push(c);
+    for (let k = ops.length - 1; k > 0; k--) {
+      let j = Math.floor(Math.random() * (k + 1));
+      [ops[k], ops[j]] = [ops[j], ops[k]];
+    }
+    return ((p.opciones = ops), p);
+  }
+  function generarPregunta(edad) {
+    let t;
+    if (edad === "4-6") {
+      if (Math.random() < 0.6) {
+        let n = entero(2, 9);
+        return conOpciones({ texto: "\xBFCu\xE1ntos dulces hay?", r: n, visual: [n], exp: `Hay ${n} dulces. \xA1Muy bien contado!` }, [n + 1, n - 1]);
+      }
+      let a = entero(2, 5),
+        b = entero(1, 5);
+      return conOpciones(
+        { texto: `Tienes ${a} dulces y te regalan ${b} m\xE1s. \xBFCu\xE1ntos dulces tienes?`, r: a + b, visual: [a, b], exp: `${a} + ${b} = ${a + b}` },
+        [a + b + 1, a + b - 1],
+      );
+    }
+    if (edad === "7-9") {
+      t = elige(["suma", "resta", "tabla"]);
+      if (t === "suma") {
+        let a = entero(12, 58),
+          b = entero(11, 39);
+        return conOpciones(
+          { texto: `En la pi\xF1ata hab\xEDa ${a} dulces y le metimos ${b} m\xE1s. \xBFCu\xE1ntos dulces hay ahora?`, r: a + b, exp: `${a} + ${b} = ${a + b}` },
+          [a + b + 10, a + b - 10, a + b + 1],
+        );
+      }
+      if (t === "resta") {
+        let a = entero(30, 95),
+          b = entero(8, a - 10);
+        return conOpciones(
+          { texto: `Hab\xEDa ${a} dulces y se comieron ${b}. \xBFCu\xE1ntos dulces quedan?`, r: a - b, exp: `${a} − ${b} = ${a - b}` },
+          [a - b + 10, a - b - 10, a - b + 1],
+        );
+      }
+      let k = elige([2, 5, 10]),
+        n = entero(2, 9);
+      return conOpciones(
+        { texto: `Hay ${n} bolsitas con ${k} dulces cada una. \xBFCu\xE1ntos dulces son en total?`, r: n * k, exp: `${n} \xD7 ${k} = ${n * k}` },
+        [n + k, n * k + k, n * k - k],
+      );
+    }
+    if (edad === "10-12") {
+      t = elige(["mult", "div", "frac"]);
+      if (t === "mult") {
+        let a = entero(3, 9),
+          b = entero(6, 12);
+        return conOpciones(
+          { texto: `Cada pi\xF1ata trae ${b} dulces. Si se rompen ${a} pi\xF1atas, \xBFcu\xE1ntos dulces caen?`, r: a * b, exp: `${a} \xD7 ${b} = ${a * b}` },
+          [a * b + a, a * b - b, a + b],
+        );
+      }
+      if (t === "div") {
+        let n = entero(3, 9),
+          q = entero(3, 12);
+        return conOpciones(
+          {
+            texto: `Reparte ${n * q} dulces entre ${n} ni\xF1os en partes iguales. \xBFCu\xE1ntos dulces le tocan a cada uno?`,
+            r: q,
+            exp: `${n * q} \xF7 ${n} = ${q}, porque ${n} \xD7 ${q} = ${n * q}`,
+          },
+          [q + 1, q - 1, q + n],
+        );
+      }
+      let d = elige([2, 3, 4, 5]),
+        k = entero(2, 8),
+        tot = d * k;
+      return conOpciones({ texto: `\xBFCu\xE1nto es 1/${d} de ${tot} dulces?`, r: k, exp: `1/${d} de ${tot} = ${tot} \xF7 ${d} = ${k}` }, [tot - k, k + d, k + 1]);
+    }
+    // 13 o m\xE1s
+    t = elige(["porc", "ecu", "ecu2", "luna"]);
+    if (t === "porc") {
+      let p = elige([10, 20, 25, 50, 75]),
+        tot = { 10: 10, 20: 5, 25: 4, 50: 2, 75: 4 }[p] * entero(2, 12),
+        r = (tot * p) / 100;
+      return conOpciones(
+        { texto: `Una bolsa trae ${tot} dulces y el ${p}% son de chocolate. \xBFCu\xE1ntos son de chocolate?`, r, exp: `${p}% de ${tot} = ${tot} \xD7 ${p} \xF7 100 = ${r}` },
+        [tot - r, r + 5, p],
+      );
+    }
+    if (t === "ecu") {
+      let x = entero(3, 25),
+        a = entero(4, 19);
+      return conOpciones({ texto: `Si  x + ${a} = ${x + a},  \xBFcu\xE1nto vale x?`, r: x, exp: `x = ${x + a} − ${a} = ${x}` }, [x + 2 * a, x + 1, x - 1]);
+    }
+    if (t === "ecu2") {
+      let x = entero(2, 12),
+        m = entero(3, 9);
+      return conOpciones({ texto: `Si  ${m}x = ${m * x},  \xBFcu\xE1nto vale x?`, r: x, exp: `x = ${m * x} \xF7 ${m} = ${x}` }, [m * x - m, x + 1, m + x]);
+    }
+    let w = 6 * entero(2, 10);
+    return conOpciones(
+      {
+        texto: `En la Luna la gravedad es unas 6 veces menor que en la Tierra. Una pi\xF1ata que en la Tierra se siente como de ${w} kg, \xBFcomo de cu\xE1ntos kg se sentir\xEDa en la Luna?`,
+        r: w / 6,
+        exp: `${w} \xF7 6 = ${w / 6} kg. \xA1Por eso en la Luna todo cae m\xE1s lento!`,
+      },
+      [w * 6, w / 6 + 1, w / 2],
+    );
+  }
+  // Etiquetas de texto planas (globos y dulces de respuesta)
+  function dibujarEtiqueta(p, texto, color) {
+    let { ctx: c, W, H } = p;
+    (c.clearRect(0, 0, W, H),
+      (c.fillStyle = "rgba(45,0,45,0.82)"),
+      B0(c, 4, 4, W - 8, H - 8, 26),
+      c.fill(),
+      (c.lineWidth = 7),
+      (c.strokeStyle = color),
+      c.stroke(),
+      (c.fillStyle = "#fff"),
+      (c.textAlign = "center"),
+      (c.textBaseline = "middle"));
+    let lineas = String(texto).split("\n"),
+      fs = lineas.length > 1 ? H * 0.34 : H * 0.62;
+    for (c.font = `900 ${fs}px ${_n}`; Math.max(...lineas.map((l) => c.measureText(l).width)) > W - 28 && fs > 18; ) c.font = `900 ${(fs -= 2)}px ${_n}`;
+    (lineas.forEach((l, k) => c.fillText(l, W / 2, H / 2 + (k - (lineas.length - 1) / 2) * fs * 1.05)), (p.tex.needsUpdate = !0));
+  }
+  function etiqueta(w, h, texto, color) {
+    let p = Fo(w, h, 256);
+    return (dibujarEtiqueta(p, texto, color), p);
+  }
+  // Globos de edad (lobby)
+  var globos = EDADES.map((e, k) => {
+    let g = new qt(),
+      mat = new Ct({ color: e.color, emissive: e.color, emissiveIntensity: 0.3 }),
+      s = new Qe(new ln(0.11, 20, 14), mat);
+    (s.scale.set(1, 1.15, 1), g.add(s));
+    let nudo = new Qe(new wi(0.022, 0.035, 8), mat);
+    ((nudo.position.y = -0.135), (nudo.rotation.x = Math.PI), g.add(nudo));
+    let hilo = new Qe(new kn(0.002, 0.002, 0.3, 4), new Ct({ color: "#ffffff" }));
+    ((hilo.position.y = -0.3), g.add(hilo));
+    let et = etiqueta(0.21, 0.13, e.txt + "\na\xF1os", e.color);
+    (et.mesh.position.set(0, 0, 0.13), g.add(et.mesh), (g.visible = !1), ft.add(g));
+    return { edad: e, g, fase: k * 1.3, pos: new P() };
+  });
+  // Dulces gigantes con las respuestas (reto)
+  var respuestas = ["#ff3b8d", "#2f8bff", "#ffb000"].map((col) => {
+    let g = new qt(),
+      mat = new Ct({ color: col, emissive: col, emissiveIntensity: 0.25 }),
+      cuerpo = new Qe(new ln(0.075, 20, 14), mat);
+    (cuerpo.scale.set(1.45, 1, 1), g.add(cuerpo));
+    for (let s of [-1, 1]) {
+      let ala = new Qe(new wi(0.06, 0.09, 12), mat);
+      ((ala.rotation.z = (s * Math.PI) / 2), (ala.position.x = s * 0.14), g.add(ala));
+    }
+    let et = etiqueta(0.2, 0.13, "", col);
+    (et.mesh.position.set(0, 0.15, 0.02), g.add(et.mesh), (g.visible = !1), ft.add(g));
+    return { g, et, color: col, pos: new P() };
+  });
+  // Dulces chiquitos para contar (4 a 6 a\xF1os)
+  var visuales = [],
+    signoMas = etiqueta(0.11, 0.11, "+", "#ffd400");
+  ((signoMas.mesh.visible = !1), ft.add(signoMas.mesh));
+  function mostrarVisual(grupos) {
+    for (let v of visuales) ft.remove(v);
+    ((visuales.length = 0), (signoMas.mesh.visible = !1));
+    if (!grupos) return;
+    let tipos = ["colacion", "chocolate"],
+      esp = 0.19,
+      ancho = grupos.reduce((a, b) => a + b, 0) + (grupos.length - 1) * 1.2,
+      x = (-(ancho - 1) * esp) / 2,
+      y = Ui + 0.02,
+      z = -1.45;
+    grupos.forEach((n, gi) => {
+      let tipo = tipos[gi % tipos.length];
+      for (let k = 0; k < n; k++) {
+        let m = new Qe(W0[tipo], $u[tipo]);
+        (m.scale.setScalar(1.5), m.position.set(x, y, z), m.rotation.set(0.35, 0.3, 0), ft.add(m), visuales.push(m), (x += esp));
+      }
+      gi < grupos.length - 1 && (signoMas.mesh.position.set(x + esp * 0.1 - esp * 0.5 + esp * 0.5, y, z), (signoMas.mesh.visible = !0), (x += esp * 1.2));
+    });
+  }
+  // \xBFAlg\xFAn palo golpe\xF3 alguno de estos puntos? Devuelve el \xEDndice o -1
+  function golpeObjetivos(manos, centros, radio, velMin = 0.4) {
+    for (let a of manos) {
+      if (a.espera > 0) continue;
+      let o = new P().copy(a.punta).sub(a.base);
+      for (let k = 0; k < centros.length; k++) {
+        let c0 = centros[k],
+          l = mi(new P().copy(c0).sub(a.base).dot(o) / o.lengthSq(), 0, 1),
+          q = a.base.clone().addScaledVector(o, l),
+          u = a.vBase.clone().lerp(a.vPunta, l);
+        if (q.distanceTo(c0) < radio && u.length() > velMin) return ((a.espera = 0.5), Mc(a, 0.8, 60), k);
+      }
+    }
+    return -1;
+  }
+  // En PC: el clic elige lo que est\xE9 bajo el mouse
+  function clicObjetivo(centros, radio) {
+    if (!xn || ut.xr.isPresenting) return -1;
+    let mejor = -1,
+      d = radio;
+    centros.forEach((c0, k) => {
+      let dd = Math.hypot(Bi.punta.x - c0.x, Bi.punta.y - c0.y);
+      dd < d && ((d = dd), (mejor = k));
+    });
+    return mejor;
+  }
+  function tickLobby(manos) {
+    let ver = be.estado === "inicio" && Uo.style.display === "none";
+    for (let gl of globos) gl.g.visible = ver;
+    if (!ver) return;
+    let cab = ft.worldToLocal((ut.xr.isPresenting ? ut.xr.getCamera() : en).getWorldPosition(new P())),
+      y = mi(cab.y - (ut.xr.isPresenting ? 0.5 : 0.32), 0.55, 1.5),
+      xsG = [-0.48, -0.16, 0.16, 0.48];
+    globos.forEach((gl, k) => {
+      (gl.g.position.set(xsG[k], y + Math.sin(vs * 1.5 + gl.fase) * 0.025, OBJ_Z),
+        gl.pos.copy(gl.g.position),
+        gl.g.scale.setScalar(EDAD === gl.edad.id ? 1.25 : 1),
+        (gl.g.rotation.y = Math.sin(vs + gl.fase) * 0.15));
+    });
+    let k = golpeObjetivos(
+      manos,
+      globos.map((g) => g.pos),
+      0.15,
+    );
+    k >= 0 && elegirEdad(globos[k]);
+  }
+  function elegirEdad(gl) {
+    (Sc(), (EDAD = gl.edad.id), bc(gl.pos.clone(), 40, 1), pi.beep(!0), Xu(`${gl.edad.txt} a\xF1os`, "\xA1Elegido!", gl.pos.clone().add(new P(0, 0.28, 0)), gl.edad.color));
+    if (MJ.sala && enSala()) {
+      ((MJ.listo = !0), enviarHola(), textoLobby(!0), (MJ.marcadorTxt = ""));
+      return;
+    }
+    // Individual: empieza la cuenta regresiva
+    (Es(), (be.estado = "cuenta"), (be.t = 0), (be.ultimoSeg = -1));
+  }
+  function iniciarReto() {
+    ((RT = { i: 0, correctas: 0, ganados: 0 }), Qu(!0), (Zn.mesh.visible = !0), siguientePregunta());
+  }
+  function siguientePregunta() {
+    let p = generarPregunta(EDAD || "7-9"),
+      xs_ = [-0.36, 0, 0.36];
+    Object.assign(RT, { p, t0: be.t, fase: "preg", fin: 0 });
+    respuestas.forEach((r, k) => {
+      (dibujarEtiqueta(r.et, String(p.opciones[k]), r.color),
+        r.g.position.set(xs_[k], Ui - 0.33, OBJ_Z),
+        r.pos.copy(r.g.position),
+        (r.g.visible = !0),
+        r.g.scale.setScalar(1));
+    });
+    (mostrarVisual(p.visual),
+      di(`RETO MATEM\xC1TICO \xB7 ${RT.i + 1} de ${RETO_N}`, p.texto, {
+        pie: `P\xE9gale con el palo al dulce con la respuesta \xB7 \xA1hasta +${RETO_MAX} puntos!`,
+        tam: 50,
+        tamTitulo: 52,
+        borde: "#7dff9b",
+      }),
+      (be.ultimoSeg = -1),
+      pi.beep(!0));
+  }
+  function responder(k) {
+    let p = RT.p,
+      seg = be.t - RT.t0,
+      bien = k >= 0 && p.opciones[k] === p.r,
+      kc = p.opciones.indexOf(p.r),
+      rc = respuestas[kc];
+    ((RT.fase = "resp"), (RT.fin = be.t + (bien ? 3 : 5.5)));
+    respuestas.forEach((r, j) => (r.g.visible = j === kc || j === k));
+    rc.g.scale.setScalar(1.3);
+    if (bien) {
+      let pts = Math.round(RETO_MAX - ((RETO_MAX / 2) * Math.min(seg, RETO_SEG)) / RETO_SEG);
+      (RT.correctas++, (RT.ganados += pts), (be.puntos += pts));
+      MJ.enRonda && ((MJ.puntos[MJ.jugador] = be.puntos), MJ.jugando.length > 1 && enviar({ t: "bonus", pts }));
+      (vc(be.puntos),
+        Xu(`+${pts}`, "\xA1Correcto!", rc.pos.clone().add(new P(0, 0.3, 0)), "#7dff9b"),
+        bc(rc.pos.clone(), 70, 1.2),
+        pi.romper(),
+        di(`\xA1CORRECTO!  +${pts}`, p.exp, { borde: "#7dff9b", tam: 52, pie: RT.i + 1 < RETO_N ? "Prep\xE1rate para la siguiente…" : "" }));
+    } else
+      (pi.caida(),
+        di(k < 0 ? "\xA1SE ACAB\xD3 EL TIEMPO!" : "\xA1CASI!", `La respuesta era ${p.r}.\n${p.exp}`, {
+          borde: "#ffb000",
+          tam: 50,
+          pie: "\xA1Muy buen intento! Sigue practicando",
+        }));
+    be.ultimoSeg = -1;
+  }
+  function limpiarReto() {
+    (respuestas.forEach((r) => (r.g.visible = !1)), mostrarVisual(null));
+  }
+  function tickReto(manos) {
+    if (!RT) return;
+    let t = be;
+    if (RT.fase === "preg") {
+      let s = RETO_SEG - (t.t - RT.t0),
+        r = Math.ceil(s);
+      r !== t.ultimoSeg && ((t.ultimoSeg = r), Du(zu(s), "PUNTOS", String(t.puntos)), r <= 5 && r > 0 && pi.beep(!1));
+      respuestas.forEach((x, j) => (x.g.rotation.y = Math.sin(vs * 2 + j) * 0.25));
+      let k = golpeObjetivos(
+        manos,
+        respuestas.map((x) => x.pos),
+        0.14,
+      );
+      k >= 0 ? responder(k) : s <= 0 && responder(-1);
+    } else if (t.t >= RT.fin) (RT.i++, RT.i < RETO_N ? siguientePregunta() : (limpiarReto(), yr("final")));
+  }
+  var hayReto = () => RETO_N > 0 && !be.espectador && !(MJ.enRonda && MJ.ronda === "desempate");
   function Es() {
     let i = new P(),
       e = new P(),
@@ -5652,7 +5987,9 @@ void main() {
       vc(null),
       (Zn.mesh.visible = !1),
       Qu(!0));
+    (limpiarReto(), (RT = null));
     if (paraRonda) return;
+    EDAD = null;
     ((rng = Math.random), (MJ.enRonda = !1), (MJ.listo = !1), (MJ.primerListo = -1), (MJ.resultado = null), (MJ.ronda = "normal"), (MJ.marcadorTxt = ""));
     if (MJ.sala) {
       textoLobby(!0);
@@ -5661,8 +5998,9 @@ void main() {
     di(
       "LA PI\xD1ATA CIENT\xCDFICA",
       `1) Rompe la pi\xF1ata con el palo.
-2) Atrapa dulces y fruta con tus ollas.`,
-      { pie: xn && !ut.xr.isPresenting ? "Haz CLIC para empezar" : "Aprieta el GATILLO para empezar", tamTitulo: 72, tam: 42 },
+2) Atrapa dulces y fruta con tus ollas.
+3) Reto matem\xE1tico: \xA1hasta +${RETO_MAX} por respuesta!`,
+      { pie: xn && !ut.xr.isPresenting ? "Haz CLIC en el globo de tu edad para empezar" : "P\xE9gale con el palo al GLOBO DE TU EDAD para empezar", tamTitulo: 72, tam: 40 },
     );
   }
   function Qu(i) {
@@ -5670,13 +6008,24 @@ void main() {
     ((Jn.visible = i && xn && !ut.xr.isPresenting), (Bi.ollita.visible = !1), (Bi.tienePrev = !1), (be.conOllas = !i));
   }
   function ju() {
-    if ((Sc(), be.estado !== "inicio")) return;
-    if (MJ.sala && enSala()) {
-      // En sala: el gatillo solo dice "estoy listo"; la ronda empieza cuando todos lo est\xE9n
-      MJ.listo || ((MJ.listo = !0), pi.beep(!0), enviarHola(), textoLobby(), (MJ.marcadorTxt = ""));
+    Sc();
+    if (be.estado === "reto" && RT && RT.fase === "preg") {
+      // En PC el clic contesta; en el visor se contesta golpeando el dulce
+      let k = clicObjetivo(
+        respuestas.map((x) => x.pos),
+        0.16,
+      );
+      k >= 0 && responder(k);
       return;
     }
-    (Es(), (be.estado = "cuenta"), (be.t = 0), (be.ultimoSeg = -1));
+    if (be.estado !== "inicio") return;
+    // La ronda empieza al elegir la edad (golpeando un globo). El gatillo solo lo recuerda.
+    let k = clicObjetivo(
+      globos.map((g) => g.pos),
+      0.17,
+    );
+    if (k >= 0) return elegirEdad(globos[k]);
+    Xu("\xA1P\xE9gale al globo", "de tu edad!", new P(0, Ui - 0.05, -0.75), "#ffd400");
   }
   function yr(i) {
     let multi = MJ.enRonda && MJ.jugando.length > 1;
@@ -5710,12 +6059,13 @@ void main() {
         : di(
             MJ.ronda === "desempate" && MJ.enRonda ? "\xA1DESEMPATE!" : "\xA1ATRAPA DULCES Y FRUTA!",
             multi
-              ? "Las ollas de colores son de los otros jugadores: \xA1gana el que atrape m\xE1s! La estrella dorada vale +3."
+              ? "Las ollas de colores son de los otros jugadores: \xA1gana el que atrape m\xE1s! La estrella dorada vale +30."
               : "Pon tus ollas debajo de lo que cae. Cada dulce y cada fruta tiene un dato cient\xEDfico.",
             {},
           );
       ((be.datoEn = 0), vc(0));
-    } else if (i === "final" && multi) terminarRondaSala();
+    } else if (i === "reto") (Ku(), iniciarReto());
+    else if (i === "final" && multi) terminarRondaSala();
     else if (i === "final") {
       ((Zn.mesh.visible = !1), Ku());
       for (let n of bs) ((n.ollita.visible = !1), (n.palo.visible = !1));
@@ -5726,7 +6076,9 @@ void main() {
       (di(
         t.toUpperCase(),
         `Golpes: ${be.golpes}  \xB7  Golpe m\xE1s fuerte: \u2248${be.maxF} N
-Dulces y frutas atrapados: ${be.atrapadas}  \xB7  ${be.puntos} puntos`,
+Dulces y frutas atrapados: ${be.atrapadas}${RT ? `
+Reto matem\xE1tico: ${RT.correctas} de ${RETO_N} correctas (+${RT.ganados})` : ""}
+TOTAL: ${be.puntos} puntos`,
         { tamTitulo: 62, tam: 46, borde: "#36e06b", pie: "\xA1Gracias por jugar! Posada Cient\xEDfica y Cultural \xB7 SECTEI \xB7 IEMS" },
       ),
         pi.final(),
@@ -5758,10 +6110,10 @@ Dulces y frutas atrapados: ${be.atrapadas}  \xB7  ${be.puntos} puntos`,
   function Y0(i, e) {
     (be.atrapadas++, (be.puntos += i.tipo.pts), ft.remove(i.mesh));
     MJ.enRonda && ((MJ.puntos[MJ.jugador] = be.puntos), MJ.jugando.length > 1 && enviar({ t: "atrapa", id: i.id, pts: i.tipo.pts }));
-    let t = i.tipo.pts > 1;
+    let t = i.tipo.pts > 10;
     (Xu(
-      t ? "+3 \u2605" : "+1",
-      i.tipo.nombre.replace("\xA1Estrella bonus! +3", "Estrella"),
+      t ? `+${i.tipo.pts} \u2605` : `+${i.tipo.pts}`,
+      i.tipo.nombre.replace("\xA1Estrella bonus! +30", "Estrella"),
       e.borde.clone().add(new P(0, 0.18, 0)),
       t ? "#ffd400" : "#7dff9b",
     ),
@@ -5771,7 +6123,7 @@ Dulces y frutas atrapados: ${be.atrapadas}  \xB7  ${be.puntos} puntos`,
       (be.t - be.datoEn > 2.6 || t) && (di(i.tipo.nombre.toUpperCase(), i.tipo.dato, {}), (be.datoEn = be.t)),
       vc(be.puntos),
       (be.ultimoSeg = -1),
-      Zu(be.puntos / 30));
+      Zu(be.puntos / 300));
   }
   var Mr = new P(),
     ed = new P(),
@@ -5795,7 +6147,7 @@ Dulces y frutas atrapados: ${be.atrapadas}  \xB7  ${be.puntos} puntos`,
     else if (xn) {
       let t = Bi;
       ((t.activo = !0), Bu.setFromCamera(fc, en));
-      let n = be.estado === "fruta" ? -0.6 : dc.z,
+      let n = be.estado === "inicio" || be.estado === "reto" ? OBJ_Z : be.estado === "fruta" ? -0.6 : dc.z,
         s = new Kt(new P(0, 0, 1), -n),
         r = new P();
       if (!Bu.ray.intersectPlane(s, r)) return [];
@@ -5804,7 +6156,7 @@ Dulces y frutas atrapados: ${be.atrapadas}  \xB7  ${be.puntos} puntos`,
         t.borde.copy(r),
         Jn.position.copy(t.base),
         Jn.quaternion.setFromUnitVectors(new P(0, 0, -1), Mr.copy(t.punta).sub(t.base).normalize()),
-        (Jn.visible = !be.conOllas && ["inicio", "cuenta", "pinata"].includes(be.estado)),
+        (Jn.visible = !be.conOllas && ["inicio", "cuenta", "pinata", "reto"].includes(be.estado)),
         t.ollita.position.copy(r).add(new P(0, -Uu, 0)),
         (t.ollita.visible = be.conOllas && be.estado === "fruta"),
         e.push(t));
@@ -5906,9 +6258,10 @@ Dulces y frutas atrapados: ${be.atrapadas}  \xB7  ${be.puntos} puntos`,
           }
         !c && o.mesh.position.y < 0.04 && (ft.remove(o.mesh), Fi.splice(a, 1), pi.caida());
       }
-      s <= 0 && yr("final");
-    } else t.estado === "final" && t.t >= D0 && Oi();
-    (tickSala(i, e), tickMusica(), k0(i), G0(i));
+      s <= 0 && yr(hayReto() ? "reto" : "final");
+    } else if (t.estado === "reto") tickReto(e);
+    else t.estado === "final" && t.t >= D0 && Oi();
+    (tickLobby(e), tickSala(i, e), tickMusica(), k0(i), G0(i));
     let n = (ut.xr.isPresenting ? ut.xr.getCamera() : en).getWorldPosition(new P());
     for (let s of hc)
       s.vivo &&
@@ -5985,6 +6338,13 @@ Dulces y frutas atrapados: ${be.atrapadas}  \xB7  ${be.puntos} puntos`,
       MJ,
       Fi,
       golpe: () => be.estado === "pinata" && q0(Bi, new P(0, 0, -6), Wt.position.clone()),
+      edad: (id) => be.estado === "inicio" && elegirEdad(globos.find((g) => g.edad.id === id) || globos[1]),
+      reto: () => RT && { fase: RT.fase, i: RT.i, p: RT.p, correctas: RT.correctas, ganados: RT.ganados },
+      contestar: (bien) => {
+        if (!RT || RT.fase !== "preg") return !1;
+        let k = RT.p.opciones.indexOf(RT.p.r);
+        return (responder(bien ? k : (k + 1) % 3), !0);
+      },
       atrapar: () => {
         let k = Fi.findIndex((f) => f.v.y < 0);
         if (k < 0 || be.estado !== "fruta" || be.espectador) return !1;
