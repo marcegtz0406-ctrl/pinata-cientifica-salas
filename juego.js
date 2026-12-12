@@ -4607,10 +4607,19 @@ void main() {
       (r.strokeStyle = "rgba(60,0,40,0.9)"),
       (r.fillStyle = n),
       (r.font = `900 ${e ? 70 : 84}px ${_n}`));
+    // El texto se ajusta al ancho para que nunca se corte
+    for (let fs = e ? 70 : 84; r.measureText(i).width > a - 30 && fs > 24; ) r.font = `900 ${(fs -= 3)}px ${_n}`;
     let l = e ? o * 0.36 : o * 0.5;
     (r.strokeText(i, a / 2, l),
       r.fillText(i, a / 2, l),
-      e && ((r.font = `800 40px ${_n}`), (r.fillStyle = "#fff"), r.strokeText(e, a / 2, o * 0.8), r.fillText(e, a / 2, o * 0.8)),
+      e &&
+        ((r.font = `800 40px ${_n}`),
+        (() => {
+          for (let fs = 40; r.measureText(e).width > a - 30 && fs > 18; ) r.font = `800 ${(fs -= 2)}px ${_n}`;
+        })(),
+        (r.fillStyle = "#fff"),
+        r.strokeText(e, a / 2, o * 0.8),
+        r.fillText(e, a / 2, o * 0.8)),
       (s.tex.needsUpdate = !0),
       s.mesh.position.copy(t),
       (s.mesh.visible = !0),
@@ -5579,7 +5588,7 @@ void main() {
       let faltan = MJ.jugando.filter((j) => MJ.finales[j] === void 0 && (j === MJ.jugador || presente(MJ.otros[j])));
       // Si alguien sigue en su reto matem\xE1tico, se le espera (m\xE1ximo ~75 s)
       let ocupados = faltan.some((j) => j !== MJ.jugador && ["fruta", "reto"].includes(MJ.otros[j]?.estado));
-      (!faltan.length || (be.t > 3.5 && !ocupados) || be.t > 75) && calcularResultado();
+      (!faltan.length || (be.t > 3.5 && !ocupados) || be.t > 95) && calcularResultado();
     } else if (be.estado === "resultado") {
       let r = MJ.resultado;
       if (r.desempate) {
@@ -5932,8 +5941,19 @@ void main() {
     // Individual: empieza la cuenta regresiva
     (Es(), (Wt.visible = !0), (_c.visible = !0), (be.estado = "cuenta"), (be.t = 0), (be.ultimoSeg = -1));
   }
+  var RETO_INTRO = 10; // segundos m\xE1ximos del letrero de entrada (empieza solo si nadie aprieta)
   function iniciarReto() {
-    ((RT = { i: 0, correctas: 0, ganados: 0 }), Qu(!0), (Zn.mesh.visible = !0), siguientePregunta());
+    ((RT = { i: 0, correctas: 0, ganados: 0, fase: "intro", t0: be.t }), Qu(!0), (Zn.mesh.visible = !0), limpiarReto());
+    let pc = xn && !ut.xr.isPresenting;
+    (di(
+      "\xA1NIVEL 2: RETO MATEM\xC1TICO!",
+      `\xA1Bonus de puntos! Responde correctamente y gana hasta +${RETO_MAX} puntos por cada pregunta.
+Son ${RETO_N} preguntas para ${textoEdad(EDAD || "7-9")}. Tienes ${RETO_SEG} segundos en cada una.`,
+      { borde: "#7dff9b", tamTitulo: 58, tam: 42, pie: pc ? "Haz CLIC para empezar" : "Aprieta el GATILLO para empezar" },
+    ),
+      pi.final(),
+      bc(new P(0, Ui + 0.4, -1.8), 120, 1.4),
+      (be.ultimoSeg = -1));
   }
   function siguientePregunta() {
     let p = generarPregunta(EDAD || "7-9"),
@@ -5991,6 +6011,13 @@ void main() {
   function tickReto(manos) {
     if (!RT) return;
     let t = be;
+    if (RT.fase === "intro") {
+      let s = RETO_INTRO - (t.t - RT.t0),
+        r = Math.ceil(s);
+      r !== t.ultimoSeg && ((t.ultimoSeg = r), Du(zu(s), "PUNTOS", String(t.puntos)));
+      s <= 0 && siguientePregunta();
+      return;
+    }
     if (RT.fase === "preg") {
       let s = RETO_SEG - (t.t - RT.t0),
         r = Math.ceil(s);
@@ -6076,19 +6103,24 @@ void main() {
     for (let e of bs) ((e.palo.visible = i), (e.ollita.visible = !1), (e.tienePrev = !1));
     ((Jn.visible = i && xn && !ut.xr.isPresenting), (Bi.ollita.visible = !1), (Bi.tienePrev = !1), (be.conOllas = !i));
   }
+  var avisoHasta = 0;
+  function aviso(a, b, pos) {
+    vs < avisoHasta || ((avisoHasta = vs + 1.4), Xu(a, b, pos, "#ffd400"));
+  }
   function ju(ctrl) {
     Sc();
+    if (be.estado === "reto" && RT && RT.fase === "intro") return siguientePregunta();
     // En el visor: el control que apunta elige; en PC: el clic sobre el objeto
     let apuntado = (lista, radioPC) => (ctrl ? ctrl.apunta : clicObjetivo(lista.map((x) => x.pos), radioPC));
     if (be.estado === "reto" && RT && RT.fase === "preg") {
       let k = apuntado(respuestas, 0.22);
-      k >= 0 ? responder(k) : Xu("Apunta a un dulce", "y aprieta el gatillo", new P(0, Ui - 0.1, -1.3), "#ffd400");
+      k >= 0 ? responder(k) : aviso(xn && !ut.xr.isPresenting ? "Haz clic en un dulce" : "Apunta a un dulce", xn && !ut.xr.isPresenting ? "" : "y aprieta el gatillo", new P(0, Ui - 0.8, -1.2));
       return;
     }
     if (be.estado !== "inicio") return;
     let k = apuntado(globos, 0.3);
     if (k >= 0) return elegirEdad(globos[k]);
-    Xu("Apunta a un globo", "y aprieta el gatillo", new P(0, Ui + 0.15, -1.4), "#ffd400");
+    aviso(xn && !ut.xr.isPresenting ? "Haz clic en un globo" : "Apunta a un globo", xn && !ut.xr.isPresenting ? "" : "y aprieta el gatillo", new P(0, Ui - 0.35, -1.4));
   }
   function yr(i) {
     let multi = MJ.enRonda && MJ.jugando.length > 1;
