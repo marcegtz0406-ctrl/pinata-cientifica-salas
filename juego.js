@@ -5781,8 +5781,16 @@ void main() {
     return { edad: e, g, fase: k * 1.3, pos: new P() };
   });
   // L\xEDnea de ayuda debajo de los globos
-  var pista = etiqueta(1.9, 0.2, "", "#ffd400"),
+  // (alta resoluci\xF3n y con el mismo estilo que el letrero rosa)
+  var pista = Fo(1.7, 0.24, 1536),
     pistaTxt = "";
+  function dibujarPista(txt) {
+    let { ctx: c, W, H } = pista;
+    (gc(pista, "#ffd400"), (c.fillStyle = "#ffffff"), (c.textAlign = "center"), (c.textBaseline = "middle"));
+    let fs = Math.round(H * 0.46);
+    for (c.font = `800 ${fs}px ${_n}`; c.measureText(txt).width > W - 120 && fs > 20; ) c.font = `800 ${(fs -= 2)}px ${_n}`;
+    (c.fillText(txt, W / 2, H / 2 + 3), (pista.tex.needsUpdate = !0));
+  }
   ((pista.mesh.visible = !1), ft.add(pista.mesh));
   // Rayo l\xE1ser de cada control para apuntar (globos y respuestas)
   for (let c of bs) {
@@ -5913,7 +5921,7 @@ void main() {
       : xn && !ut.xr.isPresenting
         ? "Haz CLIC en el globo de tu edad"
         : "Apunta al globo de tu edad y aprieta el GATILLO";
-    txt !== pistaTxt && ((pistaTxt = txt), dibujarEtiqueta(pista, txt, "#ffd400"));
+    txt !== pistaTxt && ((pistaTxt = txt), dibujarPista(txt));
   }
   function elegirEdad(gl) {
     (Sc(), (EDAD = gl.edad.id), bc(gl.pos.clone(), 40, 1), pi.beep(!0), Xu(`${gl.edad.txt} a\xF1os`, "\xA1Elegido!", gl.pos.clone().add(new P(0, 0.28, 0)), gl.edad.color));
