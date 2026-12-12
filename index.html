@@ -47,6 +47,7 @@
         <button data-j="1">Jugador 1 · Rojo</button><button data-j="2">Jugador 2 · Azul</button><button data-j="3">Jugador 3 · Verde</button>
       </div>
       <div id="estado-red">Modo individual (sin sala)</div>
+      <div class="fila" style="margin-top:10px"><button id="btn-musica" class="on">🎵 Música navideña: Sí</button></div>
     </div>
     <button id="btn-vr">Entrar a realidad virtual</button>
     <button id="btn-pc">Probar en la computadora (con el mouse)</button>
@@ -83,5 +84,14 @@
 </script>
 <script src="red.js"></script>
 <script src="juego.js"></script>
+<script>
+(function () {
+  var b = document.getElementById('btn-musica');
+  if (!b || !window.__musica) return;
+  function pintar() { var on = window.__musica.activa(); b.textContent = '🎵 Música navideña: ' + (on ? 'Sí' : 'No'); b.classList.toggle('on', on); }
+  b.onclick = function () { window.__musica.cambiar(!window.__musica.activa()); pintar(); };
+  pintar();
+})();
+</script>
 </body>
 </html>

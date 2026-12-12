@@ -4878,6 +4878,203 @@ void main() {
       final: () => [523, 659, 784, 1046, 784, 1046].forEach((i, e) => Di(i, 0.28, "triangle", 0.2, null, e * 0.13)),
       caida: () => Di(300, 0.12, "sine", 0.06, 150),
     },
+    // ======================= MÚSICA NAVIDEÑA DE FONDO =======================
+    // Villancicos tradicionales (dominio público) tocados con sonido de cajita musical.
+    CANCIONES = {
+      nochedepaz: {
+        nombre: "Noche de paz",
+        compas: 6,
+        golpes: [0, 3],
+        notas:
+          "G4:3 A4:1 G4:2 E4:6 G4:3 A4:1 G4:2 E4:6 D5:4 D5:2 B4:6 C5:4 C5:2 G4:6 A4:4 A4:2 C5:3 B4:1 A4:2 G4:3 A4:1 G4:2 E4:6 A4:4 A4:2 C5:3 B4:1 A4:2 G4:3 A4:1 G4:2 E4:6 D5:4 D5:2 F5:3 D5:1 B4:2 C5:6 E5:6 C5:3 G4:1 E4:2 G4:3 F4:1 D4:2 C4:12",
+        acordes: "C C C C G G C C F F C C F F C C G G C C C G C C",
+      },
+      deseamos: {
+        nombre: "Les deseamos una feliz Navidad",
+        compas: 3,
+        golpes: [0],
+        notas:
+          "R:2 G4:1 C5:1 C5:0.5 D5:0.5 C5:0.5 B4:0.5 A4:1 A4:1 A4:1 D5:1 D5:0.5 E5:0.5 D5:0.5 C5:0.5 B4:1 G4:1 G4:1 E5:1 E5:0.5 F5:0.5 E5:0.5 D5:0.5 C5:1 A4:1 G4:0.5 G4:0.5 A4:1 D5:1 B4:1 C5:3",
+        acordes: "- C F D G A F G C",
+      },
+      cascabel: {
+        nombre: "Cascabel (Jingle Bells)",
+        compas: 4,
+        golpes: [0, 2],
+        notas:
+          "E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:0.5 E5:4 F5:1 F5:1 F5:1.5 F5:0.5 F5:1 E5:1 E5:1 E5:0.5 E5:0.5 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2 E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:0.5 E5:4 F5:1 F5:1 F5:1.5 F5:0.5 F5:1 E5:1 E5:1 E5:0.5 E5:0.5 G5:1 G5:1 F5:1 D5:1 C5:4",
+        acordes: "C C C C F C D G C C C C F C G C",
+      },
+      fala: {
+        nombre: "Adornen el salón (Fa la la)",
+        compas: 4,
+        golpes: [0, 2],
+        notas:
+          "G4:1.5 F4:0.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 D4:0.5 E4:0.5 F4:0.5 D4:0.5 E4:1.5 D4:0.5 C4:1 B3:1 C4:2 " +
+          "G4:1.5 F4:0.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 D4:0.5 E4:0.5 F4:0.5 D4:0.5 E4:1.5 D4:0.5 C4:1 B3:1 C4:2 " +
+          "D4:1.5 E4:0.5 F4:1 D4:1 E4:1.5 F4:0.5 G4:1 D4:1 E4:0.5 F#4:0.5 G4:1 A4:0.5 B4:0.5 C5:1 B4:1 A4:1 G4:2 " +
+          "G4:1.5 F4:0.5 E4:1 D4:1 C4:1 D4:1 E4:1 C4:1 A4:0.5 A4:0.5 A4:0.5 A4:0.5 G4:1.5 F4:0.5 E4:1 D4:1 C4:2",
+        acordes: "C C G C C C G C G C D G C C F C",
+      },
+    },
+    LISTAS = {
+      // Lobby y resultados: suave y tranquilo
+      lobby: [
+        { c: "nochedepaz", unidad: 0.3, transp: 12, vol: 1 },
+        { c: "deseamos", unidad: 0.44, transp: 12, vol: 0.9 },
+      ],
+      // Durante la ronda: más rápido, con cascabeles
+      ronda: [
+        { c: "cascabel", unidad: 0.27, transp: 0, vol: 0.9, cascabeles: !0 },
+        { c: "fala", unidad: 0.28, transp: 12, vol: 0.9, cascabeles: !0 },
+        { c: "deseamos", unidad: 0.3, transp: 12, vol: 0.9, cascabeles: !0 },
+      ],
+    },
+    VOLUMEN_MUSICA = { lobby: 0.2, ronda: 0.13 },
+    musicaActiva = Hu.get("musica") !== "0" && localStorage.getItem("pinata-musica") !== "0",
+    Mu = { modo: null, cancion: null, idx: { lobby: 0, ronda: 0 }, master: null };
+  function frecuencia(nombre) {
+    let m = /^([A-G])(#|b)?(-?\d)$/.exec(nombre);
+    if (!m) return 0;
+    let n = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0),
+      midi = 12 * (+m[3] + 1) + n;
+    return 440 * Math.pow(2, (midi - 69) / 12);
+  }
+  function prepararCancion(item) {
+    let c = CANCIONES[item.c],
+      ev = [],
+      t = 0,
+      k = Math.pow(2, item.transp / 12);
+    for (let tok of c.notas.trim().split(/\s+/)) {
+      let [n, d] = tok.split(":");
+      ((d = parseFloat(d)), n !== "R" && ev.push({ t, tipo: "nota", f: frecuencia(n) * k, d }), (t += d));
+    }
+    let acordes = c.acordes.split(/\s+/);
+    acordes.forEach((a, b) => {
+      if (a === "-") return;
+      let f = frecuencia(a + "3") * (frecuencia(a + "3") > 200 ? 0.5 : 1);
+      for (let g of c.golpes) ev.push({ t: b * c.compas + g, tipo: "bajo", f, d: c.compas / c.golpes.length });
+    });
+    if (item.cascabeles) for (let x = 0; x < t; x += 1) ev.push({ t: x, tipo: "cascabel", fuerte: x % c.compas === 0 });
+    ev.sort((a, b) => a.t - b.t);
+    return { item, ev, largo: t, sig: 0 };
+  }
+  function tocarEvento(e, a, salida, u) {
+    let dur = e.d * u;
+    if (e.tipo === "nota") {
+      // Cajita musical: tono puro + armónico brillante que se apaga rápido
+      let o = Mt.createOscillator(),
+        g = Mt.createGain(),
+        o2 = Mt.createOscillator(),
+        g2 = Mt.createGain(),
+        fin = a + Math.max(0.6, dur * 2.2);
+      ((o.type = "sine"),
+        o.frequency.setValueAtTime(e.f, a),
+        g.gain.setValueAtTime(1e-4, a),
+        g.gain.linearRampToValueAtTime(0.32, a + 0.006),
+        g.gain.exponentialRampToValueAtTime(1e-4, fin),
+        (o2.type = "sine"),
+        o2.frequency.setValueAtTime(e.f * 3, a),
+        g2.gain.setValueAtTime(1e-4, a),
+        g2.gain.linearRampToValueAtTime(0.06, a + 0.004),
+        g2.gain.exponentialRampToValueAtTime(1e-4, a + 0.35),
+        o.connect(g).connect(salida),
+        o2.connect(g2).connect(salida),
+        o.start(a),
+        o2.start(a),
+        o.stop(fin + 0.05),
+        o2.stop(a + 0.4));
+    } else if (e.tipo === "bajo") {
+      let o = Mt.createOscillator(),
+        g = Mt.createGain(),
+        fin = a + Math.min(dur * 0.95, 1.4);
+      ((o.type = "triangle"),
+        o.frequency.setValueAtTime(e.f, a),
+        g.gain.setValueAtTime(1e-4, a),
+        g.gain.linearRampToValueAtTime(0.22, a + 0.02),
+        g.gain.exponentialRampToValueAtTime(1e-4, fin),
+        o.connect(g).connect(salida),
+        o.start(a),
+        o.stop(fin + 0.05));
+    } else if (e.tipo === "cascabel" && pc) {
+      // Cascabeles: ruido agudo muy corto en cada tiempo
+      let r = Mt.createBufferSource(),
+        f = Mt.createBiquadFilter(),
+        g = Mt.createGain();
+      ((r.buffer = pc),
+        (f.type = "highpass"),
+        (f.frequency.value = 7000),
+        g.gain.setValueAtTime(e.fuerte ? 0.16 : 0.09, a),
+        g.gain.exponentialRampToValueAtTime(1e-4, a + 0.09),
+        r.connect(f).connect(g).connect(salida),
+        r.start(a, Math.random() * 0.3),
+        r.stop(a + 0.1));
+    }
+  }
+  function modoMusicaDeseado() {
+    let e = be.estado;
+    if (Uo.style.display !== "none") return null; // en la portada no suena
+    if (e === "inicio") return "lobby";
+    if (e === "pinata" || e === "rompe" || e === "fruta") return "ronda";
+    if ((e === "final" || e === "resultado") && be.t > 2.5) return "lobby";
+    return null; // cuenta regresiva y conteo: silencio para oír los avisos
+  }
+  function iniciarCancion(modo) {
+    let lista = LISTAS[modo],
+      item = lista[Mu.idx[modo] % lista.length];
+    Mu.idx[modo]++;
+    let s = prepararCancion(item),
+      g = Mt.createGain();
+    (g.gain.setValueAtTime(1e-4, Mt.currentTime),
+      g.gain.linearRampToValueAtTime(item.vol, Mt.currentTime + 0.6),
+      g.connect(Mu.master),
+      (s.salida = g),
+      (s.inicio = Mt.currentTime + 0.15));
+    Mu.cancion = s;
+  }
+  function soltarCancion() {
+    let s = Mu.cancion;
+    if (!s) return;
+    let t = Mt.currentTime;
+    (s.salida.gain.cancelScheduledValues(t), s.salida.gain.setValueAtTime(s.salida.gain.value, t), s.salida.gain.linearRampToValueAtTime(0, t + 0.5));
+    let g = s.salida;
+    (setTimeout(() => {
+      try {
+        g.disconnect();
+      } catch {}
+    }, 1500),
+      (Mu.cancion = null));
+  }
+  function tickMusica() {
+    if (!Mt || !musicaActiva || Mt.state !== "running") return;
+    Mu.master ||
+      ((Mu.master = Mt.createGain()), (Mu.master.gain.value = VOLUMEN_MUSICA.lobby), Mu.master.connect(Mt.destination));
+    let modo = modoMusicaDeseado();
+    if (modo !== Mu.modo) {
+      (soltarCancion(), (Mu.modo = modo));
+      modo && (Mu.master.gain.setTargetAtTime(VOLUMEN_MUSICA[modo], Mt.currentTime, 0.3), iniciarCancion(modo));
+    }
+    let s = Mu.cancion;
+    if (!s) return;
+    let u = s.item.unidad,
+      ahora = Mt.currentTime,
+      hasta = ahora + 0.3;
+    for (; s.sig < s.ev.length; s.sig++) {
+      let e = s.ev[s.sig],
+        a = s.inicio + e.t * u;
+      if (a > hasta) break;
+      a >= ahora - 0.05 && tocarEvento(e, Math.max(a, ahora), s.salida, u);
+    }
+    // Al terminar la canción (con una pausa corta) sigue la siguiente de la lista
+    s.sig >= s.ev.length && ahora > s.inicio + s.largo * u + 1.2 && (soltarCancion(), iniciarCancion(Mu.modo));
+  }
+  window.__musica = {
+    activa: () => musicaActiva,
+    cambiar: (v) => {
+      ((musicaActiva = !!v), localStorage.setItem("pinata-musica", v ? "1" : "0"), v || (soltarCancion(), (Mu.modo = null)));
+    },
+  };
+  var _sinUso = 0,
     Ms = 500,
     Yn = (() => {
       let i = new Float32Array(Ms * 3).fill(-100),
@@ -5711,7 +5908,7 @@ Dulces y frutas atrapados: ${be.atrapadas}  \xB7  ${be.puntos} puntos`,
       }
       s <= 0 && yr("final");
     } else t.estado === "final" && t.t >= D0 && Oi();
-    (tickSala(i, e), k0(i), G0(i));
+    (tickSala(i, e), tickMusica(), k0(i), G0(i));
     let n = (ut.xr.isPresenting ? ut.xr.getCamera() : en).getWorldPosition(new P());
     for (let s of hc)
       s.vivo &&
