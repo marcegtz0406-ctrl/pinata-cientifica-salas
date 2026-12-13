@@ -4529,6 +4529,10 @@ void main() {
     } catch (e) {}
   }),
     (LOGO.img.src = "logo-sectei-utopias.png"));
+  // Modo celular: pantalla t\xE1ctil que no es el navegador de las gafas
+  var TACTIL = (window.matchMedia && matchMedia("(pointer: coarse)").matches) && !/OculusBrowser|Quest/i.test(navigator.userAgent),
+    tx = (v) => (TACTIL && typeof v == "string" ? v.replace(/Haz CLIC/g, "TOCA").replace(/Haz clic/g, "Toca") : v);
+  window.__tactil = TACTIL;
   var PLECA = { img: new Image(), listo: !1 };
   ((PLECA.img.onload = () => (PLECA.listo = !0)), (PLECA.img.src = "pleca-ciencia-tecnologia.png"));
   function Fo(i, e, t = 1024) {
@@ -4621,6 +4625,7 @@ void main() {
     ((s.fillStyle = UT.mag), (s.font = `900 46px ${_n}`), s.fillText(e, r - 64 - o, a * 0.5), (n.tex.needsUpdate = !0));
   }
   function di(i, e, t = {}) {
+    ((i = tx(i)), (e = tx(e)), t.pie && (t = Object.assign({}, t, { pie: tx(t.pie) })));
     let n = No,
       { ctx: s, W: r, H: a } = n;
     (gc(n, t.borde || "#ffd400", !0), (s.textAlign = "center"), (s.textBaseline = "top"));
@@ -4659,6 +4664,7 @@ void main() {
   }
   var hc = [];
   function Xu(i, e, t, n = "#ffd400") {
+    ((i = tx(i)), (e = tx(e)));
     let s = hc.find((c) => !c.vivo);
     s || ((s = Fo(0.5, 0.17, 512)), (s.mesh.renderOrder = 12), ft.add(s.mesh), hc.push(s));
     let { ctx: r, W: a, H: o } = s;
@@ -5856,6 +5862,7 @@ void main() {
   var pista = Fo(1.7, 0.24, 1536),
     pistaTxt = "";
   function dibujarPista(txt) {
+    txt = tx(txt);
     let { ctx: c, W, H } = pista;
     (gc(pista, "#ffd400"), (c.fillStyle = UT.mag), (c.textAlign = "center"), (c.textBaseline = "middle"));
     let fs = Math.round(H * 0.46);
@@ -6490,8 +6497,10 @@ TOTAL: ${be.puntos} puntos`,
   ut.domElement.addEventListener("pointermove", (i) => {
     ((fc.x = (i.clientX / window.innerWidth) * 2 - 1), (fc.y = -(i.clientY / window.innerHeight) * 2 + 1));
   });
-  ut.domElement.addEventListener("pointerdown", () => {
-    xn && ju();
+  ut.domElement.addEventListener("pointerdown", (i) => {
+    // Con el dedo no hay "mouse encima": primero se mueve el palo a donde se toc\xF3 y luego se act\xFAa
+    ((fc.x = (i.clientX / window.innerWidth) * 2 - 1), (fc.y = -(i.clientY / window.innerHeight) * 2 + 1));
+    xn && (i.pointerType === "mouse" ? ju() : setTimeout(() => xn && ju(), 90));
   });
   window.addEventListener("keydown", (i) => {
     ((i.key === "r" || i.key === "R") && (Es(), Oi()),

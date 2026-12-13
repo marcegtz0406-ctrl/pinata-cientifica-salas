@@ -1,5 +1,5 @@
 // Guarda el juego en el dispositivo para que funcione sin internet.
-const CACHE = 'pinata-cientifica-v12-pleca';
+const CACHE = 'pinata-cientifica-v13-celular';
 const ARCHIVOS = ['./', './index.html', './juego.js', './red.js', './marcador.html', './logo-sectei-utopias.png', './pleca-ciencia-tecnologia.png', './manifest.webmanifest', './icono-192.png', './icono-512.png'];
 
 self.addEventListener('install', (e) => {

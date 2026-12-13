@@ -11,7 +11,15 @@
   /* Identidad SECTEI / UTOPÍAS: blanco, magenta 219 C, morado 258 C, pleca de colores, Roboto */
   :root { --mag: #df1683; --mor: #8E4896; --mor2: #a45a95; --guinda: #9f2241; --rosa: #f6e9f2; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #2a0b45; font-family: Roboto, "Segoe UI", system-ui, Arial, sans-serif; }
-  #lienzo { position: fixed; inset: 0; }
+  #lienzo { position: fixed; inset: 0; touch-action: none; -webkit-user-select: none; user-select: none; }
+  #lienzo canvas { touch-action: none; }
+  /* Modo celular */
+  body.movil #btn-pc { background: var(--mag); color: #fff; border: 0; font-size: 22px; padding: 18px; }
+  #gira { display: none; position: fixed; inset: 0; z-index: 20; background: #fff; color: var(--mor); text-align: center; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 30px; font-weight: 800; font-size: 24px; }
+  #gira .icono { font-size: 72px; animation: girar 1.6s ease-in-out infinite; }
+  #gira small { font-size: 15px; font-weight: 500; color: var(--mor2); }
+  @keyframes girar { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+  @media (orientation: portrait) { body.jugando-movil #gira { display: flex; } }
   #portada { position: fixed; inset: 0; overflow-y: auto; background: rgba(40, 5, 50, 0.55); }
   .tarjeta { margin: 24px auto; box-sizing: border-box; background: #fff; color: var(--mor); border-radius: 22px; padding: 22px 30px 0; max-width: 560px; width: calc(100% - 48px); box-shadow: 0 12px 40px rgba(0,0,0,.4); text-align: center; overflow: hidden; }
   .logo { display: block; width: 100%; max-width: 470px; height: auto; margin: 0 auto 6px; }
@@ -42,6 +50,7 @@
 </head>
 <body>
 <div id="lienzo"></div>
+<div id="gira"><div class="icono">📱</div>Gira tu celular para jugar<small>El juego se ve mejor en horizontal</small></div>
 <div id="portada">
   <div class="tarjeta">
     <img class="logo" src="logo-sectei-utopias.png" alt="Gobierno de la Ciudad de México · SECTEI · UTOPÍAS Ciudad de México">
@@ -94,6 +103,28 @@
 </script>
 <script src="red.js"></script>
 <script src="juego.js"></script>
+<script>
+// Modo celular: el botón de la computadora se vuelve "Jugar en este celular"
+(function () {
+  if (!window.__tactil) return;
+  document.body.classList.add('movil');
+  var pc = document.getElementById('btn-pc');
+  pc.textContent = '📱 Jugar en este celular';
+  var vr = document.getElementById('btn-vr');
+  vr.parentNode.insertBefore(pc, vr); // el botón del celular va primero
+  pc.addEventListener('click', function () {
+    document.body.classList.add('jugando-movil');
+    try {
+      var el = document.documentElement, p = el.requestFullscreen ? el.requestFullscreen() : null;
+      p && p.then(function () { try { screen.orientation.lock('landscape').catch(function () {}); } catch (e) {} }).catch(function () {});
+    } catch (e) {}
+  });
+  // Si regresan a la portada (sale de pantalla completa), quitar el aviso de girar
+  document.addEventListener('fullscreenchange', function () {
+    if (!document.fullscreenElement && document.getElementById('portada').style.display !== 'none') document.body.classList.remove('jugando-movil');
+  });
+})();
+</script>
 <script>
 (function () {
   var b = document.getElementById('btn-musica');
