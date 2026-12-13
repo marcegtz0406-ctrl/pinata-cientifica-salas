@@ -4402,7 +4402,7 @@ void main() {
     return n;
   }
   var lt = (i, e) => i + Math.random() * (e - i),
-    _n = 'system-ui, "Segoe UI", Roboto, Arial, sans-serif';
+    _n = 'Roboto, "Segoe UI", system-ui, Arial, sans-serif';
   {
     let e = new ln(80, 32, 16),
       t = new Le("#0a0628"),
@@ -4521,6 +4521,14 @@ void main() {
   var ft = new qt();
   St.add(ft);
   var Ui = 1.6;
+  var LOGO = { img: new Image(), listo: !1 };
+  ((LOGO.img.onload = () => {
+    LOGO.listo = !0;
+    try {
+      (dibujarLogoVR(), be.estado === "final" && (be.ultimoSeg = -1));
+    } catch (e) {}
+  }),
+    (LOGO.img.src = "logo-sectei-utopias.png"));
   function Fo(i, e, t = 1024) {
     let n = document.createElement("canvas");
     ((n.width = t), (n.height = Math.round((t * e) / i)));
@@ -4530,18 +4538,58 @@ void main() {
     let a = new Qe(new ri(i, e), new Hn({ map: r, transparent: !0, depthWrite: !1, fog: !1 }));
     return ((a.renderOrder = 10), { mesh: a, canvas: n, ctx: s, tex: r, W: n.width, H: n.height });
   }
-  function gc(i, e = "#ffd400") {
-    let { ctx: t, W: n, H: s } = i;
-    t.clearRect(0, 0, n, s);
-    let r = t.createLinearGradient(0, 0, 0, s);
-    (r.addColorStop(0, "rgba(214,22,110,0.94)"),
-      r.addColorStop(1, "rgba(150,10,90,0.94)"),
-      B0(t, 6, 6, n - 12, s - 12, 28),
-      (t.fillStyle = r),
-      t.fill(),
-      (t.lineWidth = 8),
-      (t.strokeStyle = e),
-      t.stroke());
+  // ===== Identidad SECTEI / UTOP\xCDAS: recuadros blancos, magenta, morado y pleca de colores =====
+  var UT = {
+      mag: "#df1683",
+      mor: "#8E4896",
+      morClaro: "#a45a95",
+      guinda: "#9f2241",
+      verde: "#00af9a",
+      naranja: "#ff9015",
+      paleta: ["#3cb4e5", "#8E4896", "#df1683", "#fcbf00", "#80bc00", "#00af9a", "#ff9015", "#e94d97"],
+    },
+    // Colores de borde que antes eran ne\xF3n se pasan a la paleta oficial
+    BORDES = { "#ffd400": UT.mor, "#ffffff": UT.mor, "#7dff9b": UT.verde, "#ffb000": UT.naranja, "#36e06b": "#80bc00" };
+  function plecaUT(t, x, y, w, h) {
+    // Pleca: cuadros de colores con flor de 4 p\xE9talos, greca y Nahui Ollin; abajo franja guinda
+    let lado = h * 0.78,
+      n = Math.ceil(w / lado),
+      g = h - lado;
+    for (let k = 0; k < n; k++) {
+      let cx = x + k * lado,
+        col = UT.paleta[k % UT.paleta.length],
+        tipo = k % 4,
+        m = cx + lado / 2,
+        my = y + lado / 2,
+        r = lado * 0.13;
+      ((t.fillStyle = col), t.fillRect(cx, y, lado + 1, lado), (t.fillStyle = "#ffffff"));
+      if (tipo === 0) {
+        for (let [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) (t.beginPath(), t.arc(m + dx * r * 1.5, my + dy * r * 1.5, r * 1.25, 0, 7), t.fill());
+        ((t.fillStyle = UT.paleta[(k + 3) % UT.paleta.length]), t.beginPath(), t.arc(m, my, r * 0.8, 0, 7), t.fill());
+      } else if (tipo === 1) {
+        let q = lado * 0.11;
+        (t.fillRect(m - q * 0.5, my - q * 3, q, q * 6),
+          t.fillRect(m - q * 3, my - q * 0.5, q * 6, q),
+          t.fillRect(m - q * 1.5, my - q * 1.5, q * 3, q * 3),
+          (t.fillStyle = UT.paleta[(k + 2) % UT.paleta.length]),
+          t.fillRect(m - q * 0.5, my - q * 0.5, q, q));
+      } else if (tipo === 2) {
+        ((t.lineWidth = lado * 0.13), (t.strokeStyle = "#ffffff"), t.beginPath(), t.arc(m, my, lado * 0.26, 0, 7), t.stroke());
+        ((t.fillStyle = "#ffffff"), t.beginPath(), t.arc(m, my, lado * 0.1, 0, 7), t.fill());
+      } else (t.beginPath(), t.moveTo(m, my - lado * 0.28), t.lineTo(m + lado * 0.28, my), t.lineTo(m, my + lado * 0.28), t.lineTo(m - lado * 0.28, my), t.fill());
+    }
+    ((t.fillStyle = UT.guinda), t.fillRect(x, y + lado, w, g + 2));
+  }
+  function gc(i, e = "#ffd400", conPleca) {
+    let { ctx: t, W: n, H: s } = i,
+      borde = BORDES[e] || e;
+    (t.clearRect(0, 0, n, s), B0(t, 6, 6, n - 12, s - 12, 28), (t.fillStyle = "rgba(255,255,255,0.97)"), t.fill());
+    if (conPleca) {
+      let h = Math.min(Math.max(s * 0.11, 34), 64);
+      (t.save(), B0(t, 6, 6, n - 12, s - 12, 28), t.clip(), plecaUT(t, 6, s - 6 - h, n - 12, h), t.restore());
+      i.plecaH = h;
+    } else i.plecaH = 0;
+    (B0(t, 6, 6, n - 12, s - 12, 28), (t.lineWidth = 8), (t.strokeStyle = borde), t.stroke());
   }
   var Zn = Fo(1.5, 0.26),
     No = Fo(1.8, 0.62);
@@ -4551,27 +4599,34 @@ void main() {
       { ctx: s, W: r, H: a } = n;
     (gc(n, "#ffffff"),
       (s.textBaseline = "middle"),
-      (s.fillStyle = "#ffd400"),
+      (s.fillStyle = UT.mag),
       (s.font = `900 46px ${_n}`),
       (s.textAlign = "left"),
       s.fillText("TIEMPO", 40, a * 0.5),
-      (s.fillStyle = "#fff"),
+      (s.fillStyle = UT.mor),
       (s.font = `900 92px ${_n}`),
       s.fillText(i, 230, a * 0.52),
       (s.textAlign = "right"),
-      (s.fillStyle = "#fff"),
+      (s.fillStyle = UT.mor),
       (s.font = `900 92px ${_n}`),
       s.fillText(t, r - 40, a * 0.52));
     let o = s.measureText(t).width;
-    ((s.fillStyle = "#ffd400"), (s.font = `900 46px ${_n}`), s.fillText(e, r - 64 - o, a * 0.5), (n.tex.needsUpdate = !0));
+    ((s.fillStyle = UT.mag), (s.font = `900 46px ${_n}`), s.fillText(e, r - 64 - o, a * 0.5), (n.tex.needsUpdate = !0));
   }
   function di(i, e, t = {}) {
     let n = No,
       { ctx: s, W: r, H: a } = n;
-    (gc(n, t.borde || "#ffd400"), (s.textAlign = "center"), (s.textBaseline = "top"));
-    let o = 34;
+    (gc(n, t.borde || "#ffd400", !0), (s.textAlign = "center"), (s.textBaseline = "top"));
+    let o = 34,
+      ph = n.plecaH;
+    // Logo oficial arriba (pantalla final)
+    if (t.logo && LOGO.listo) {
+      let lh = a * 0.2,
+        lw = (lh * LOGO.img.width) / LOGO.img.height;
+      (s.drawImage(LOGO.img, (r - lw) / 2, 22, lw, lh), (o = 22 + lh + 14));
+    }
     if (t.grande) {
-      ((s.fillStyle = "#ffd400"),
+      ((s.fillStyle = UT.mag),
         (s.font = `900 260px ${_n}`),
         (s.textBaseline = "middle"),
         s.fillText(t.grande, r / 2, a / 2 + 10),
@@ -4582,17 +4637,17 @@ void main() {
       let l = t.tamTitulo || 64;
       do s.font = `900 ${l}px ${_n}`;
       while (s.measureText(i).width > r - 90 && (l -= 2) > 30);
-      ((s.fillStyle = "#ffd400"), s.fillText(i, r / 2, o), (o += l + 22));
+      ((s.fillStyle = UT.mag), s.fillText(i, r / 2, o), (o += l + 22));
     }
     if (e) {
-      let l = a - (t.pie ? 80 : 30),
+      let l = a - ph - (t.pie ? 80 : 30),
         c = t.tam || 44,
         u;
       for (; (s.font = `700 ${c}px ${_n}`), (u = z0(s, e, r - 110)), !(o + u.length * c * 1.22 <= l || c <= 24); ) c -= 2;
-      s.fillStyle = "#ffffff";
+      s.fillStyle = UT.mor;
       for (let m of u) (s.fillText(m, r / 2, o), (o += c * 1.22));
     }
-    (t.pie && ((s.fillStyle = "#ffe9f4"), (s.font = `600 30px ${_n}`), (s.textBaseline = "bottom"), s.fillText(t.pie, r / 2, a - 26)),
+    (t.pie && ((s.fillStyle = UT.morClaro), (s.font = `700 30px ${_n}`), (s.textBaseline = "bottom"), s.fillText(t.pie, r / 2, a - ph - 16)),
       (n.tex.needsUpdate = !0));
   }
   var hc = [];
@@ -4733,7 +4788,7 @@ void main() {
     let e = Oo,
       { ctx: t, W: n, H: s } = e;
     (gc(e, "#ffffff"),
-      (t.fillStyle = "#fff"),
+      (t.fillStyle = UT.mag),
       (t.textAlign = "center"),
       (t.textBaseline = "middle"),
       (t.font = `900 64px ${_n}`),
@@ -5498,7 +5553,7 @@ void main() {
     if (clave === MJ.marcadorTxt) return;
     MJ.marcadorTxt = clave;
     let { ctx: c, W, H } = Mrc;
-    (gc(Mrc, "#ffffff"), (c.textBaseline = "middle"), (c.textAlign = "center"), (c.fillStyle = "#ffd400"), (c.font = `900 60px ${_n}`), c.fillText(titulo, W / 2, 62));
+    (gc(Mrc, "#ffffff"), (c.textBaseline = "middle"), (c.textAlign = "center"), (c.fillStyle = UT.mag), (c.font = `900 60px ${_n}`), c.fillText(titulo, W / 2, 62));
     let y = 150;
     for (let f of filas) {
       ((c.globalAlpha = f.apagado ? 0.45 : 1),
@@ -5507,17 +5562,17 @@ void main() {
         c.arc(64, y, 22, 0, 7),
         c.fill(),
         (c.textAlign = "left"),
-        (c.fillStyle = "#fff"),
+        (c.fillStyle = UT.mor),
         (c.font = `800 46px ${_n}`),
         c.fillText((f.lider ? "★ " : "") + f.izq, 104, y),
         (c.textAlign = "right"),
-        (c.fillStyle = f.ok ? "#7dff9b" : f.lider ? "#ffd400" : "#fff"),
+        (c.fillStyle = f.ok ? UT.verde : f.lider ? UT.naranja : UT.mor),
         (c.font = `900 ${/^\d+$/.test(f.der) ? 62 : 38}px ${_n}`),
         c.fillText(f.der, W - 44, y),
         (c.globalAlpha = 1),
         (y += 92));
     }
-    ((c.textAlign = "center"), (c.fillStyle = "#ffe9f4"), (c.font = `600 30px ${_n}`), c.fillText(pie, W / 2, H - 42), (Mrc.tex.needsUpdate = !0));
+    ((c.textAlign = "center"), (c.fillStyle = UT.morClaro), (c.font = `700 30px ${_n}`), c.fillText(pie, W / 2, H - 42), (Mrc.tex.needsUpdate = !0));
   }
   // ---- Fin de ronda, ganador y desempate ----
   function terminarRondaSala() {
@@ -5558,7 +5613,7 @@ void main() {
         tamTitulo: 70,
         tam: 44,
         borde: COLOR_J[empatados[0]],
-        pie: "\xA1Gracias por jugar! Posada Cient\xEDfica y Cultural \xB7 SECTEI / Utop\xEDas",
+        pie: "\xA1Gracias por jugar!",
       }),
         bc(new P(0, Ui + 0.6, -1.6), gano ? 320 : 160, 1.8));
     }
@@ -5757,13 +5812,13 @@ void main() {
   function dibujarEtiqueta(p, texto, color) {
     let { ctx: c, W, H } = p;
     (c.clearRect(0, 0, W, H),
-      (c.fillStyle = "rgba(45,0,45,0.82)"),
+      (c.fillStyle = "rgba(255,255,255,0.97)"),
       B0(c, 4, 4, W - 8, H - 8, 26),
       c.fill(),
-      (c.lineWidth = 7),
+      (c.lineWidth = 9),
       (c.strokeStyle = color),
       c.stroke(),
-      (c.fillStyle = "#fff"),
+      (c.fillStyle = UT.mor),
       (c.textAlign = "center"),
       (c.textBaseline = "middle"));
     let lineas = String(texto).split("\n"),
@@ -5795,12 +5850,28 @@ void main() {
     pistaTxt = "";
   function dibujarPista(txt) {
     let { ctx: c, W, H } = pista;
-    (gc(pista, "#ffd400"), (c.fillStyle = "#ffffff"), (c.textAlign = "center"), (c.textBaseline = "middle"));
+    (gc(pista, "#ffd400"), (c.fillStyle = UT.mag), (c.textAlign = "center"), (c.textBaseline = "middle"));
     let fs = Math.round(H * 0.46);
     for (c.font = `800 ${fs}px ${_n}`; c.measureText(txt).width > W - 120 && fs > 20; ) c.font = `800 ${(fs -= 2)}px ${_n}`;
     (c.fillText(txt, W / 2, H / 2 + 3), (pista.tex.needsUpdate = !0));
   }
   ((pista.mesh.visible = !1), ft.add(pista.mesh));
+  // Logo oficial Gobierno CDMX | SECTEI | UTOP\xCDAS (arriba de los globos)
+  var logoVR = Fo(1.6, 0.5, 2048);
+  ((logoVR.mesh.visible = !1), ft.add(logoVR.mesh));
+  function dibujarLogoVR() {
+    if (!LOGO.listo) return;
+    let { ctx: c, W, H } = logoVR,
+      lw = W - 120,
+      lh = (lw * LOGO.img.height) / LOGO.img.width;
+    (lh > H - 60 && ((lh = H - 60), (lw = (lh * LOGO.img.width) / LOGO.img.height)),
+      c.clearRect(0, 0, W, H),
+      B0(c, 6, 6, W - 12, H - 12, 40),
+      (c.fillStyle = "#ffffff"),
+      c.fill(),
+      c.drawImage(LOGO.img, (W - lw) / 2, (H - lh) / 2, lw, lh),
+      (logoVR.tex.needsUpdate = !0));
+  }
   // Rayo l\xE1ser de cada control para apuntar (globos y respuestas)
   for (let c of bs) {
     let mat = new Ti({ color: "#ffffff", transparent: !0, opacity: 0.85 }),
@@ -5904,6 +5975,9 @@ void main() {
     let ver = be.estado === "inicio" && Uo.style.display === "none";
     for (let gl of globos) gl.g.visible = ver;
     pista.mesh.visible = ver;
+    // Logo: arriba de los globos en el lobby; debajo del letrero en la pantalla final
+    let fin = ["final", "resultado"].includes(be.estado) && Uo.style.display === "none";
+    ((logoVR.mesh.visible = LOGO.listo && (ver || fin)), fin && (logoVR.mesh.position.set(0, Ui + 0.08, -2.35), logoVR.mesh.scale.setScalar(0.7)));
     // En el lobby, los globos ocupan el lugar del letrero; el letrero vuelve al empezar la ronda
     No.mesh.visible = !ver;
     if (!ver) {
@@ -5924,7 +5998,7 @@ void main() {
         gl.g.scale.setScalar(ESC_GLOBO * (EDAD === gl.edad.id ? 1.2 : hover === k ? 1.12 : 1)),
         (gl.g.rotation.y = Math.sin(vs + gl.fase) * 0.15));
     });
-    pista.mesh.position.set(0, Ui + 0.02, Z_GLOBOS + 0.1);
+    (pista.mesh.position.set(0, Ui + 0.02, Z_GLOBOS + 0.1), logoVR.mesh.position.set(0, Ui + 1.08, Z_GLOBOS - 0.1), logoVR.mesh.scale.setScalar(1));
     let txt = MJ.sala && enSala() && MJ.listo
       ? `\xA1Listo (${textoEdad(EDAD)})! Esperando a los dem\xE1s\u2026`
       : xn && !ut.xr.isPresenting
@@ -6176,7 +6250,7 @@ Son ${RETO_N} preguntas para ${textoEdad(EDAD || "7-9")}. Tienes ${RETO_SEG} seg
 Dulces y frutas atrapados: ${be.atrapadas}${RT ? `
 Reto matem\xE1tico: ${RT.correctas} de ${RETO_N} correctas (+${RT.ganados})` : ""}
 TOTAL: ${be.puntos} puntos`,
-        { tamTitulo: 62, tam: 46, borde: "#36e06b", pie: "\xA1Gracias por jugar! Posada Cient\xEDfica y Cultural \xB7 SECTEI / Utop\xEDas" },
+        { tamTitulo: 62, tam: 46, borde: "#36e06b", pie: "\xA1Gracias por jugar!" },
       ),
         pi.final(),
         bc(new P(0, Ui + 0.6, -1.6), 200, 1.6));

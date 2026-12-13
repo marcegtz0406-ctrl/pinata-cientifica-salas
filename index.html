@@ -6,36 +6,44 @@
 <title>La Piñata Científica · SECTEI / Utopías</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icono-192.png">
-<meta name="theme-color" content="#d6166e">
+<meta name="theme-color" content="#df1683">
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #2a0b45; font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+  /* Identidad SECTEI / UTOPÍAS: blanco, magenta 219 C, morado 258 C, pleca de colores, Roboto */
+  :root { --mag: #df1683; --mor: #8E4896; --mor2: #a45a95; --guinda: #9f2241; --rosa: #f6e9f2; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2a0b45; font-family: Roboto, "Segoe UI", system-ui, Arial, sans-serif; }
   #lienzo { position: fixed; inset: 0; }
   #portada { position: fixed; inset: 0; overflow-y: auto; background: rgba(40, 5, 50, 0.55); }
-  .tarjeta { margin: 24px auto; box-sizing: border-box; background: #d6166e; color: #fff; border: 4px solid #ffd400; border-radius: 22px; padding: 28px 32px; max-width: 560px; width: calc(100% - 48px); box-shadow: 0 12px 40px rgba(0,0,0,.4); text-align: center; }
-  .sub { letter-spacing: .12em; font-weight: 800; font-size: 13px; opacity: .9; }
-  h1 { margin: 8px 0 4px; font-size: 40px; line-height: 1.05; color: #ffd400; font-weight: 900; }
+  .tarjeta { margin: 24px auto; box-sizing: border-box; background: #fff; color: var(--mor); border-radius: 22px; padding: 22px 30px 0; max-width: 560px; width: calc(100% - 48px); box-shadow: 0 12px 40px rgba(0,0,0,.4); text-align: center; overflow: hidden; }
+  .logo { display: block; width: 100%; max-width: 470px; height: auto; margin: 0 auto 6px; }
+  h1 { margin: 10px 0 4px; font-size: 38px; line-height: 1.05; color: var(--mag); font-weight: 900; }
   p { margin: 10px 0; font-size: 16px; line-height: 1.4; }
-  button { display: block; width: 100%; margin: 14px 0 0; padding: 18px; font-size: 22px; font-weight: 900; border: 0; border-radius: 14px; cursor: pointer; }
-  #btn-vr { background: #ffd400; color: #6a0040; }
-  #btn-vr:disabled { background: #f3c5dc; color: #7a3a5a; font-size: 16px; cursor: default; }
-  #btn-pc { background: transparent; color: #fff; border: 2px solid #fff; font-size: 16px; padding: 12px; }
-  #aviso { color: #ffe08a; font-weight: 700; min-height: 1em; }
-  #offline { font-size: 13px; opacity: .85; margin-top: 14px; }
-  .staff { text-align: left; font-size: 13px; background: rgba(0,0,0,.18); border-radius: 10px; padding: 10px 14px; margin-top: 16px; }
-  .staff b { color: #ffd400; }
-  .sel { text-align: left; background: rgba(0,0,0,.18); border-radius: 12px; padding: 10px 14px; margin-top: 14px; font-size: 14px; }
-  .sel b { color: #ffd400; }
+  button { display: block; width: 100%; margin: 14px 0 0; padding: 18px; font-size: 22px; font-weight: 900; border: 0; border-radius: 14px; cursor: pointer; font-family: inherit; }
+  #btn-vr { background: var(--mag); color: #fff; }
+  #btn-vr:disabled { background: var(--rosa); color: var(--mor2); font-size: 16px; cursor: default; }
+  #btn-pc { background: #fff; color: var(--mor); border: 2px solid var(--mor); font-size: 16px; padding: 12px; }
+  #aviso { color: var(--mag); font-weight: 700; min-height: 1em; }
+  #offline { font-size: 13px; color: var(--mor2); margin: 14px 0 16px; }
+  .staff { text-align: left; font-size: 13px; background: var(--rosa); border-radius: 10px; padding: 10px 14px; margin-top: 16px; color: #5d3466; }
+  .staff b { color: var(--mag); }
+  .sel { text-align: left; background: var(--rosa); border-radius: 12px; padding: 10px 14px; margin-top: 14px; font-size: 14px; }
+  .sel b { color: var(--mag); }
   .fila { display: flex; gap: 8px; margin: 6px 0 8px; flex-wrap: wrap; }
-  .fila button { margin: 0; padding: 10px 12px; font-size: 16px; width: auto; flex: 1; background: rgba(255,255,255,.15); color: #fff; border: 2px solid transparent; }
-  .fila button.on { border-color: #ffd400; background: rgba(255,212,0,.25); }
-  #estado-red { font-size: 13px; color: #ffe08a; font-weight: 700; min-height: 1em; }
+  .fila button { margin: 0; padding: 10px 12px; font-size: 16px; width: auto; flex: 1; background: #fff; color: var(--mor); border: 2px solid #e3cfe3; }
+  .fila button.on { border-color: var(--mag); background: var(--mag); color: #fff; }
+  #estado-red { font-size: 13px; color: var(--mor); font-weight: 700; min-height: 1em; }
+  /* Pleca: cuadros de la paleta UTOPÍAS + franja guinda */
+  .pleca { margin: 0 -30px; height: 34px; display: flex; flex-direction: column; }
+  .pleca .cuadros { flex: 1; background: linear-gradient(90deg,
+      #3cb4e5 0 12.5%, #8E4896 12.5% 25%, #df1683 25% 37.5%, #fcbf00 37.5% 50%,
+      #80bc00 50% 62.5%, #00af9a 62.5% 75%, #ff9015 75% 87.5%, #e94d97 87.5% 100%); background-size: 260px 100%; }
+  .pleca .franja { height: 8px; background: var(--guinda); }
 </style>
 </head>
 <body>
 <div id="lienzo"></div>
 <div id="portada">
   <div class="tarjeta">
-    <div class="sub">POSADA CIENTÍFICA Y CULTURAL · SECTEI / UTOPÍAS</div>
+    <img class="logo" src="logo-sectei-utopias.png" alt="Gobierno de la Ciudad de México · SECTEI · UTOPÍAS Ciudad de México">
     <h1>La Piñata Científica</h1>
     <p>Elige tu edad, rompan la piñata entre todos, atrapen dulces y fruta, y resuelve el reto matemático para ganar puntos extra. ¡Gana quien junte más!</p>
     <div class="sel">
@@ -57,6 +65,7 @@
       Para reiniciar en cualquier momento, mantén apretados los <b>dos botones laterales (grip)</b> por 2 segundos.
     </div>
     <div id="offline"></div>
+    <div class="pleca"><div class="cuadros"></div><div class="franja"></div></div>
   </div>
 </div>
 <script>

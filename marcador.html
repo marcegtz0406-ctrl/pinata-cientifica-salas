@@ -5,37 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marcador · La Piñata Científica</title>
 <style>
-  :root { --rosa: #d6166e; --amarillo: #ffd400; }
+  /* Identidad SECTEI / UTOPÍAS */
+  :root { --mag: #df1683; --mor: #8E4896; --mor2: #a45a95; --guinda: #9f2241; --rosa: #f6e9f2; }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 0%, #e0237c, #8a0f55 60%, #4a0838); color: #fff; font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
-  header { text-align: center; padding: 24px 16px 8px; }
-  header .sub { letter-spacing: .18em; font-weight: 800; font-size: clamp(12px, 1.4vw, 18px); opacity: .9; }
-  h1 { margin: 6px 0 0; font-size: clamp(32px, 5vw, 72px); color: var(--amarillo); font-weight: 900; text-shadow: 0 4px 0 rgba(0,0,0,.25); }
-  #red { font-size: 14px; opacity: .85; margin-top: 6px; }
-  main { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; padding: 16px 24px 40px; }
-  .sala { background: rgba(0,0,0,.22); border: 4px solid var(--amarillo); border-radius: 26px; padding: 18px 22px 22px; width: min(520px, 100%); }
-  .sala h2 { margin: 0 0 4px; font-size: clamp(26px, 3vw, 44px); display: flex; justify-content: space-between; align-items: baseline; }
-  .sala h2 small { font-size: .45em; font-weight: 700; color: #ffe9f4; letter-spacing: .05em; }
-  .jug { display: flex; align-items: center; gap: 14px; padding: 12px 14px; margin-top: 10px; border-radius: 16px; background: rgba(255,255,255,.1); transition: transform .2s; }
-  .jug.fuera { opacity: .35; }
-  .jug.gana { background: rgba(255,212,0,.28); transform: scale(1.03); }
-  .bola { width: 30px; height: 30px; border-radius: 50%; flex: none; box-shadow: 0 0 0 3px rgba(255,255,255,.6); }
-  .nom { font-size: clamp(20px, 2.2vw, 30px); font-weight: 800; flex: 1; }
-  .nom small { display: block; font-size: .55em; font-weight: 600; opacity: .85; }
-  .pts { font-size: clamp(36px, 4.5vw, 64px); font-weight: 900; color: var(--amarillo); min-width: 2ch; text-align: right; }
-  .aviso { margin-top: 14px; text-align: center; font-size: clamp(20px, 2.4vw, 34px); font-weight: 900; color: var(--amarillo); min-height: 1.2em; }
-  .vacio { text-align: center; opacity: .8; font-size: 20px; margin-top: 40px; }
+  body { margin: 0; min-height: 100vh; background: var(--rosa); color: var(--mor); font-family: Roboto, "Segoe UI", system-ui, Arial, sans-serif; display: flex; flex-direction: column; }
+  header { text-align: center; padding: 18px 16px 10px; background: #fff; box-shadow: 0 2px 10px rgba(142,72,150,.15); }
+  header img { width: min(720px, 92vw); height: auto; display: block; margin: 0 auto; }
+  h1 { margin: 8px 0 0; font-size: clamp(28px, 4vw, 56px); color: var(--mag); font-weight: 900; }
+  #red { font-size: 14px; color: var(--mor2); margin-top: 4px; }
+  main { flex: 1; display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; align-content: flex-start; padding: 24px 24px 40px; }
+  .sala { background: #fff; border: 4px solid var(--mag); border-radius: 26px; padding: 18px 22px 22px; width: min(520px, 100%); box-shadow: 0 8px 24px rgba(142,72,150,.15); }
+  .sala h2 { margin: 0 0 4px; font-size: clamp(26px, 3vw, 44px); display: flex; justify-content: space-between; align-items: baseline; color: var(--mag); }
+  .sala h2 small { font-size: .45em; font-weight: 700; color: var(--mor2); letter-spacing: .05em; }
+  .jug { display: flex; align-items: center; gap: 14px; padding: 12px 14px; margin-top: 10px; border-radius: 16px; background: var(--rosa); transition: transform .2s; }
+  .jug.fuera { opacity: .4; }
+  .jug.gana { background: #fff3c4; outline: 3px solid #fcbf00; transform: scale(1.03); }
+  .bola { width: 30px; height: 30px; border-radius: 50%; flex: none; box-shadow: 0 0 0 3px #fff; }
+  .nom { font-size: clamp(20px, 2.2vw, 30px); font-weight: 800; flex: 1; color: var(--mor); }
+  .nom small { display: block; font-size: .55em; font-weight: 600; color: var(--mor2); }
+  .pts { font-size: clamp(36px, 4.5vw, 64px); font-weight: 900; color: var(--mag); min-width: 2ch; text-align: right; }
+  .aviso { margin-top: 14px; text-align: center; font-size: clamp(20px, 2.4vw, 34px); font-weight: 900; color: var(--mag); min-height: 1.2em; }
+  .vacio { text-align: center; color: var(--mor2); font-size: 20px; margin-top: 40px; }
   .pop { animation: pop .35s; }
   @keyframes pop { 50% { transform: scale(1.35); } }
+  .pleca { height: 40px; display: flex; flex-direction: column; }
+  .pleca .cuadros { flex: 1; background: linear-gradient(90deg,
+      #3cb4e5 0 12.5%, #8E4896 12.5% 25%, #df1683 25% 37.5%, #fcbf00 37.5% 50%,
+      #80bc00 50% 62.5%, #00af9a 62.5% 75%, #ff9015 75% 87.5%, #e94d97 87.5% 100%); background-size: 320px 100%; }
+  .pleca .franja { height: 10px; background: var(--guinda); }
 </style>
 </head>
 <body>
 <header>
-  <div class="sub">POSADA CIENTÍFICA Y CULTURAL · SECTEI / UTOPÍAS</div>
+  <img src="logo-sectei-utopias.png" alt="Gobierno de la Ciudad de México · SECTEI · UTOPÍAS Ciudad de México">
   <h1>La Piñata Científica · Marcador</h1>
   <div id="red">Conectando…</div>
 </header>
 <main id="salas"><div class="vacio">Esperando a que los visores se conecten…</div></main>
+<div class="pleca"><div class="cuadros"></div><div class="franja"></div></div>
 <script src="red.js"></script>
 <script>
 (function () {
