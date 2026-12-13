@@ -1,6 +1,6 @@
 // Guarda el juego en el dispositivo para que funcione sin internet.
-const CACHE = 'pinata-cientifica-v11-logo';
-const ARCHIVOS = ['./', './index.html', './juego.js', './red.js', './marcador.html', './logo-sectei-utopias.png', './manifest.webmanifest', './icono-192.png', './icono-512.png'];
+const CACHE = 'pinata-cientifica-v12-pleca';
+const ARCHIVOS = ['./', './index.html', './juego.js', './red.js', './marcador.html', './logo-sectei-utopias.png', './pleca-ciencia-tecnologia.png', './manifest.webmanifest', './icono-192.png', './icono-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));

@@ -4529,6 +4529,8 @@ void main() {
     } catch (e) {}
   }),
     (LOGO.img.src = "logo-sectei-utopias.png"));
+  var PLECA = { img: new Image(), listo: !1 };
+  ((PLECA.img.onload = () => (PLECA.listo = !0)), (PLECA.img.src = "pleca-ciencia-tecnologia.png"));
   function Fo(i, e, t = 1024) {
     let n = document.createElement("canvas");
     ((n.width = t), (n.height = Math.round((t * e) / i)));
@@ -4585,8 +4587,13 @@ void main() {
       borde = BORDES[e] || e;
     (t.clearRect(0, 0, n, s), B0(t, 6, 6, n - 12, s - 12, 28), (t.fillStyle = "rgba(255,255,255,0.97)"), t.fill());
     if (conPleca) {
-      let h = Math.min(Math.max(s * 0.11, 34), 64);
-      (t.save(), B0(t, 6, 6, n - 12, s - 12, 28), t.clip(), plecaUT(t, 6, s - 6 - h, n - 12, h), t.restore());
+      // Pleca original de UTOP\xCDAS (Ciencia y Tecnolog\xEDa); si a\xFAn no carga, se dibuja una sencilla
+      let h = PLECA.listo ? ((n - 12) * PLECA.img.height) / PLECA.img.width : Math.min(Math.max(s * 0.11, 34), 64);
+      (t.save(),
+        B0(t, 6, 6, n - 12, s - 12, 28),
+        t.clip(),
+        PLECA.listo ? t.drawImage(PLECA.img, 6, s - 6 - h, n - 12, h) : plecaUT(t, 6, s - 6 - h, n - 12, h),
+        t.restore());
       i.plecaH = h;
     } else i.plecaH = 0;
     (B0(t, 6, 6, n - 12, s - 12, 28), (t.lineWidth = 8), (t.strokeStyle = borde), t.stroke());
