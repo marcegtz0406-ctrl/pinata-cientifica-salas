@@ -5993,12 +5993,12 @@ void main() {
       );
     xn && !ut.xr.isPresenting && (hover = clicObjetivo(globos.map((g) => g.pos), 0.3));
     globos.forEach((gl, k) => {
-      (gl.g.position.set(xsG[k], Ui + 0.5 + Math.sin(vs * 1.5 + gl.fase) * 0.03, Z_GLOBOS),
+      (gl.g.position.set(xsG[k], Ui + 0.38 + Math.sin(vs * 1.5 + gl.fase) * 0.03, Z_GLOBOS),
         gl.pos.copy(gl.g.position),
         gl.g.scale.setScalar(ESC_GLOBO * (EDAD === gl.edad.id ? 1.2 : hover === k ? 1.12 : 1)),
         (gl.g.rotation.y = Math.sin(vs + gl.fase) * 0.15));
     });
-    (pista.mesh.position.set(0, Ui + 0.02, Z_GLOBOS + 0.1), logoVR.mesh.position.set(0, Ui + 1.08, Z_GLOBOS - 0.1), logoVR.mesh.scale.setScalar(1));
+    (pista.mesh.position.set(0, Ui - 0.1, Z_GLOBOS + 0.1), logoVR.mesh.position.set(0, Ui + 0.88, Z_GLOBOS - 0.1), logoVR.mesh.scale.setScalar(0.72));
     let txt = MJ.sala && enSala() && MJ.listo
       ? `\xA1Listo (${textoEdad(EDAD)})! Esperando a los dem\xE1s\u2026`
       : xn && !ut.xr.isPresenting
