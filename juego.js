@@ -4528,7 +4528,7 @@ void main() {
       (dibujarLogoVR(), be.estado === "final" && (be.ultimoSeg = -1));
     } catch (e) {}
   }),
-    (LOGO.img.src = "logo-sectei-utopias.png"));
+    (LOGO.img.src = "logo-sectei.png"));
   // Modo celular: pantalla t\xE1ctil que no es el navegador de las gafas
   var TACTIL = (window.matchMedia && matchMedia("(pointer: coarse)").matches) && !/OculusBrowser|Quest/i.test(navigator.userAgent),
     tx = (v) => (TACTIL && typeof v == "string" ? v.replace(/Haz CLIC/g, "TOCA").replace(/Haz clic/g, "Toca") : v);
@@ -5870,8 +5870,8 @@ void main() {
     (c.fillText(txt, W / 2, H / 2 + 3), (pista.tex.needsUpdate = !0));
   }
   ((pista.mesh.visible = !1), ft.add(pista.mesh));
-  // Logo oficial Gobierno CDMX | SECTEI | UTOP\xCDAS (arriba de los globos)
-  var logoVR = Fo(1.6, 0.5, 2048);
+  // Logo oficial Gobierno CDMX | SECTEI (arriba de los globos)
+  var logoVR = Fo(1.3, 0.6, 2048);
   ((logoVR.mesh.visible = !1), ft.add(logoVR.mesh));
   function dibujarLogoVR() {
     if (!LOGO.listo) return;
@@ -5991,7 +5991,7 @@ void main() {
     pista.mesh.visible = ver;
     // Logo: arriba de los globos en el lobby; debajo del letrero en la pantalla final
     let fin = ["final", "resultado"].includes(be.estado) && Uo.style.display === "none";
-    ((logoVR.mesh.visible = LOGO.listo && (ver || fin)), fin && (logoVR.mesh.position.set(0, Ui + 0.08, -2.35), logoVR.mesh.scale.setScalar(0.7)));
+    ((logoVR.mesh.visible = LOGO.listo && (ver || fin)), fin && (logoVR.mesh.position.set(0, Ui + 0.06, -2.35), logoVR.mesh.scale.setScalar(0.6)));
     // En el lobby, los globos ocupan el lugar del letrero; el letrero vuelve al empezar la ronda
     No.mesh.visible = !ver;
     if (!ver) {
@@ -6012,7 +6012,7 @@ void main() {
         gl.g.scale.setScalar(ESC_GLOBO * (EDAD === gl.edad.id ? 1.2 : hover === k ? 1.12 : 1)),
         (gl.g.rotation.y = Math.sin(vs + gl.fase) * 0.15));
     });
-    (pista.mesh.position.set(0, Ui - 0.1, Z_GLOBOS + 0.1), logoVR.mesh.position.set(0, Ui + 0.88, Z_GLOBOS - 0.1), logoVR.mesh.scale.setScalar(0.72));
+    (pista.mesh.position.set(0, Ui - 0.1, Z_GLOBOS + 0.1), logoVR.mesh.position.set(0, Ui + 0.88, Z_GLOBOS - 0.1), logoVR.mesh.scale.setScalar(0.62));
     let txt = MJ.sala && enSala() && MJ.listo
       ? `\xA1Listo (${textoEdad(EDAD)})! Esperando a los dem\xE1s\u2026`
       : xn && !ut.xr.isPresenting

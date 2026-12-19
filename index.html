@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Piñata Científica · SECTEI / Utopías</title>
+<title>La Piñata Científica · SECTEI</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icono-192.png">
 <meta name="theme-color" content="#df1683">
 <style>
-  /* Identidad SECTEI / UTOPÍAS: blanco, magenta 219 C, morado 258 C, pleca de colores, Roboto */
+  /* Identidad SECTEI: blanco, magenta 219 C, morado 258 C, pleca de colores, Roboto */
   :root { --mag: #df1683; --mor: #8E4896; --mor2: #a45a95; --guinda: #9f2241; --rosa: #f6e9f2; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #2a0b45; font-family: Roboto, "Segoe UI", system-ui, Arial, sans-serif; }
   #lienzo { position: fixed; inset: 0; touch-action: none; -webkit-user-select: none; user-select: none; }
@@ -22,7 +22,7 @@
   @media (orientation: portrait) { body.jugando-movil #gira { display: flex; } }
   #portada { position: fixed; inset: 0; overflow-y: auto; background: rgba(40, 5, 50, 0.55); }
   .tarjeta { margin: 24px auto; box-sizing: border-box; background: #fff; color: var(--mor); border-radius: 22px; padding: 22px 30px 0; max-width: 560px; width: calc(100% - 48px); box-shadow: 0 12px 40px rgba(0,0,0,.4); text-align: center; overflow: hidden; }
-  .logo { display: block; width: 100%; max-width: 470px; height: auto; margin: 0 auto 6px; }
+  .logo { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto 6px; }
   h1 { margin: 10px 0 4px; font-size: 38px; line-height: 1.05; color: var(--mag); font-weight: 900; }
   p { margin: 10px 0; font-size: 16px; line-height: 1.4; }
   button { display: block; width: 100%; margin: 14px 0 0; padding: 18px; font-size: 22px; font-weight: 900; border: 0; border-radius: 14px; cursor: pointer; font-family: inherit; }
@@ -53,7 +53,7 @@
 <div id="gira"><div class="icono">📱</div>Gira tu celular para jugar<small>El juego se ve mejor en horizontal</small></div>
 <div id="portada">
   <div class="tarjeta">
-    <img class="logo" src="logo-sectei-utopias.png" alt="Gobierno de la Ciudad de México · SECTEI · UTOPÍAS Ciudad de México">
+    <img class="logo" src="logo-sectei.png" alt="Gobierno de la Ciudad de México · SECTEI">
     <h1>La Piñata Científica</h1>
     <p>Elige tu edad, rompan la piñata entre todos, atrapen dulces y fruta, y resuelve el reto matemático para ganar puntos extra. ¡Gana quien junte más!</p>
     <div class="sel">
@@ -75,7 +75,7 @@
       Para reiniciar en cualquier momento, mantén apretados los <b>dos botones laterales (grip)</b> por 2 segundos.
     </div>
     <div id="offline"></div>
-    <img class="pleca-img" src="pleca-ciencia-tecnologia.png" alt="UTOPÍAS · Ciencia y Tecnología">
+    <img class="pleca-img" src="pleca-ciencia-tecnologia.png" alt="Ciencia y Tecnología">
   </div>
 </div>
 <script>
