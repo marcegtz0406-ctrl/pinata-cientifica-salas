@@ -4533,8 +4533,7 @@ void main() {
   var TACTIL = (window.matchMedia && matchMedia("(pointer: coarse)").matches) && !/OculusBrowser|Quest/i.test(navigator.userAgent),
     tx = (v) => (TACTIL && typeof v == "string" ? v.replace(/Haz CLIC/g, "TOCA").replace(/Haz clic/g, "Toca") : v);
   window.__tactil = TACTIL;
-  var PLECA = { img: new Image(), listo: !1 };
-  ((PLECA.img.onload = () => (PLECA.listo = !0)), (PLECA.img.src = "pleca-ciencia-tecnologia.png"));
+
   function Fo(i, e, t = 1024) {
     let n = document.createElement("canvas");
     ((n.width = t), (n.height = Math.round((t * e) / i)));
@@ -4591,13 +4590,9 @@ void main() {
       borde = BORDES[e] || e;
     (t.clearRect(0, 0, n, s), B0(t, 6, 6, n - 12, s - 12, 28), (t.fillStyle = "rgba(255,255,255,0.97)"), t.fill());
     if (conPleca) {
-      // Pleca original de UTOP\xCDAS (Ciencia y Tecnolog\xEDa); si a\xFAn no carga, se dibuja una sencilla
-      let h = PLECA.listo ? ((n - 12) * PLECA.img.height) / PLECA.img.width : Math.min(Math.max(s * 0.11, 34), 64);
-      (t.save(),
-        B0(t, 6, 6, n - 12, s - 12, 28),
-        t.clip(),
-        PLECA.listo ? t.drawImage(PLECA.img, 6, s - 6 - h, n - 12, h) : plecaUT(t, 6, s - 6 - h, n - 12, h),
-        t.restore());
+      // Sin pleca (es de la identidad de UTOP\xCDAS): solo una franja guinda institucional abajo
+      let h = 16;
+      (t.save(), B0(t, 6, 6, n - 12, s - 12, 28), t.clip(), (t.fillStyle = UT.guinda), t.fillRect(6, s - 6 - h, n - 12, h), t.restore());
       i.plecaH = h;
     } else i.plecaH = 0;
     (B0(t, 6, 6, n - 12, s - 12, 28), (t.lineWidth = 8), (t.strokeStyle = borde), t.stroke());
